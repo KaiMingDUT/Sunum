@@ -299,3 +299,16 @@ body.show-grid #stage::before { content: ''; position: absolute; inset: 0; z-ind
 .roles td { border-bottom: 1px solid rgba(201,162,74,.25); padding: 10px 8px; vertical-align: top; }
 .roles td:first-child { color: var(--gold); white-space: nowrap; }
 .roles small { font-size: 16px; color: var(--muted); }
+
+.scene.is-active .morph.n4 > *, .scene.is-active .morph-labels.n4 > * { animation-name: morph-cycle4; }
+@keyframes morph-cycle4 { 0% { opacity: 0; transform: scale(.9); filter: blur(14px); } 5% { opacity: 1; transform: none; filter: none; } 21% { opacity: 1; transform: none; filter: none; } 26% { opacity: 0; transform: scale(1.08); filter: blur(14px); } 100% { opacity: 0; } }
+
+/* speaker badge: who is presenting this part (name + student ID on every slide) */
+#who-badge { position: absolute; top: 34px; right: 46px; z-index: 40; display: flex; align-items: center; gap: 14px; padding: 10px 22px 10px 12px;
+  background: rgba(11,8,6,.62); border: 1px solid rgba(201,162,74,.45); border-radius: 40px; font-size: 22px; color: var(--paper);
+  opacity: 0; transform: translateY(-10px); transition: opacity .6s var(--ease), transform .6s var(--ease); pointer-events: none; }
+#who-badge.on { opacity: 1; transform: none; }
+#who-badge img { width: 46px; height: 46px; }
+#who-badge .wb-n { color: var(--gold); letter-spacing: .1em; }
+#who-badge .wb-name { font-weight: 700; }
+#who-badge .wb-id { color: var(--paper2); font-family: var(--latin); font-size: 22px; letter-spacing: .06em; }

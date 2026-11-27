@@ -51,6 +51,24 @@
   const drawn = new WeakSet();
   const prepScene = (sc) => { if (!drawn.has(sc)) { prepDraw(sc); drawn.add(sc); } };
 
+  // ---------- group info: fill names / student IDs everywhere from window.TU_GROUP
+  const G = window.TU_GROUP || { group: '__', members: [] };
+  document.querySelectorAll('[data-group]').forEach(e => { e.textContent = G.group; });
+  document.querySelectorAll('[data-name]').forEach(e => { const m = G.members[+e.dataset.name - 1]; if (m) e.textContent = m.name; });
+  document.querySelectorAll('[data-id]').forEach(e => { const m = G.members[+e.dataset.id - 1]; if (m) e.textContent = m.id; });
+  const badge = document.getElementById('who-badge');
+  const NUM = ['壹', '贰', '叁', '肆', '伍'];
+  const showBadge = (sc) => {
+    const k = +sc.dataset.member;
+    if (!badge || !k || sc.classList.contains('chapter') || sc.hasAttribute('data-nobadge')) { badge && badge.classList.remove('on'); return; }
+    const m = G.members[k - 1] || { name: '____', id: '________' };
+    badge.querySelector('img').src = 'assets/img/seal_' + k + '.png';
+    badge.querySelector('.wb-n').textContent = '第' + NUM[k - 1] + '位';
+    badge.querySelector('.wb-name').textContent = m.name;
+    badge.querySelector('.wb-id').textContent = '学号 ' + m.id;
+    badge.classList.add('on');
+  };
+
   // ---------- chapter dots
   const dots = document.getElementById('dots');
   const chapters = [...new Set(scenes.map(s => s.dataset.chapter))];
@@ -102,7 +120,7 @@
     next.classList.remove('is-leaving'); void next.offsetWidth; // restart CSS animations
     next.classList.add('is-active'); prepScene(next);
     cur = i; step = dir > 0 ? 0 : stepsOf(next);
-    applySteps(next); media(next, true); updateHud();
+    applySteps(next); media(next, true); updateHud(); showBadge(next);
     document.dispatchEvent(new CustomEvent('deck:scene', { detail: { index: i, scene: next, transition: tr, dir } }));
     preload(i + 1); trim(i, prev);
     setTimeout(() => { if (prev) { prev.classList.remove('is-leaving'); media(prev, false); } busy = false; }, 1100);

@@ -10,6 +10,19 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<!-- ✏️ 在这里填写组号、姓名和学号（只改这里，整个演示会自动更新） -->
+<script>
+window.TU_GROUP = {
+  group: '__',
+  members: [
+    { name: '____', id: '________' },   // 第1位
+    { name: '____', id: '________' },   // 第2位
+    { name: '____', id: '________' },   // 第3位
+    { name: '____', id: '________' },   // 第4位
+    { name: '____', id: '________' }    // 第5位
+  ]
+};
+</script>
 <div id="stage">
 
 <!-- ═════════════════════ 第壹部分 · 形 （第1位）═════════════════════ -->
@@ -26,7 +39,7 @@
 </section>
 
 <!-- 02 · TITLE -->
-<section class="scene" data-chapter="形" data-member="1" data-transition="iris">
+<section class="scene" data-chapter="形" data-member="1" data-transition="iris" data-nobadge>
   <div class="bg kb-out par" style="--depth:30"><img src="assets/img/loess1.jpg" data-mimg="assets/img/m/loess1.jpg" alt=""></div>
   <div class="shade dark"></div><div class="shade sepia"></div>
   <div class="layer">
@@ -36,13 +49,13 @@
       <div class="h-xl rv" style="--d:1.7s;margin-top:20px;font-size:150px">一把土</div>
       <div class="h-s rv" style="--d:2.1s;font-weight:400;color:var(--paper2);margin-top:10px">从一个小土堆，到一个文明</div>
       <div class="pinyin rv" style="--d:2.4s;margin-top:18px">Tǔ · Earth · <span class="ar" style="font-style:normal">تُراب</span></div>
-      <div class="body rv" style="--d:2.6s;margin-top:36px;font-size:30px">汉字：<span class="gold">土</span>　·　第 <span class="gold">__</span> 组</div>
+      <div class="body rv" style="--d:2.6s;margin-top:36px;font-size:30px">汉字：<span class="gold">土</span>　·　第 <span class="gold" data-group>__</span> 组</div>
       <div class="members">
-        <div><img class="rv a-stamp" src="assets/img/seal_1.png" style="--d:2.8s" alt="形"><span class="rv" style="--d:3.0s">____<br>学号 ________</span></div>
-        <div><img class="rv a-stamp" src="assets/img/seal_2.png" style="--d:3.0s" alt="变"><span class="rv" style="--d:3.2s">____<br>学号 ________</span></div>
-        <div><img class="rv a-stamp" src="assets/img/seal_3.png" style="--d:3.2s" alt="族"><span class="rv" style="--d:3.4s">____<br>学号 ________</span></div>
-        <div><img class="rv a-stamp" src="assets/img/seal_4.png" style="--d:3.4s" alt="国"><span class="rv" style="--d:3.6s">____<br>学号 ________</span></div>
-        <div><img class="rv a-stamp" src="assets/img/seal_5.png" style="--d:3.6s" alt="根"><span class="rv" style="--d:3.8s">____<br>学号 ________</span></div>
+        <div><img class="rv a-stamp" src="assets/img/seal_1.png" style="--d:2.8s" alt="形"><span class="rv" style="--d:3.0s"><b data-name="1">____</b><br>学号 <i data-id="1">________</i></span></div>
+        <div><img class="rv a-stamp" src="assets/img/seal_2.png" style="--d:3.0s" alt="变"><span class="rv" style="--d:3.2s"><b data-name="2">____</b><br>学号 <i data-id="2">________</i></span></div>
+        <div><img class="rv a-stamp" src="assets/img/seal_3.png" style="--d:3.2s" alt="族"><span class="rv" style="--d:3.4s"><b data-name="3">____</b><br>学号 <i data-id="3">________</i></span></div>
+        <div><img class="rv a-stamp" src="assets/img/seal_4.png" style="--d:3.4s" alt="国"><span class="rv" style="--d:3.6s"><b data-name="4">____</b><br>学号 <i data-id="4">________</i></span></div>
+        <div><img class="rv a-stamp" src="assets/img/seal_5.png" style="--d:3.6s" alt="根"><span class="rv" style="--d:3.8s"><b data-name="5">____</b><br>学号 <i data-id="5">________</i></span></div>
       </div>
     </div>
   </div>
@@ -151,7 +164,8 @@
       <img class="rv a-stamp" src="assets/img/seal_2.png" style="width:130px;--d:.5s" alt="">
       <div class="title rv" style="--d:.8s;margin-top:30px">小土堆的变身</div>
       <div class="line" style="margin:34px 0"></div>
-      <div class="who rv" style="--d:1.3s">第贰位 · <b>____</b> · 汉字的演变</div>
+      <div class="who rv" style="--d:1.3s">第贰位 · <b data-name="2">____</b> · 学号 <b data-id="2">________</b></div>
+      <div class="who rv" style="--d:1.5s;margin-top:14px">汉字的演变</div>
     </div>
   </div>
   <div class="credit">商代刻辞牛肩胛骨 · Wikimedia Commons (CC0)</div>
@@ -165,16 +179,14 @@
     <div class="abs kicker rv" style="left:140px;top:110px">三千年 · 一个字</div>
     <div class="abs h-m rv" style="left:140px;top:160px;--d:.2s">“土” 的演变</div>
     <div class="tl-axis"></div>
-    <div class="tl-node rv a-pop" style="left:260px;--d:1.0s"><div class="g"><img src="assets/glyph/jgw_gold.png" alt=""></div><div class="pin"></div><div class="nm">甲骨文</div><div class="py">jiǎgǔwén</div><div class="era">商</div><div class="dt">约前13–前11世纪</div></div>
-    <div class="tl-node rv a-pop" style="left:540px;--d:1.4s"><div class="g"><img src="assets/glyph/jw_gold.png" alt=""></div><div class="pin"></div><div class="nm">金文</div><div class="py">jīnwén</div><div class="era">商 · 周</div><div class="dt">铸在青铜器上</div></div>
-    <div class="tl-node rv a-pop" style="left:820px;--d:1.8s"><div class="g"><img src="assets/glyph/zg_gold.png" alt=""></div><div class="pin"></div><div class="nm">简帛</div><div class="py">jiǎnbó</div><div class="era">战国</div><div class="dt">毛笔 · 竹简</div></div>
-    <div class="tl-node rv a-pop" style="left:1100px;--d:2.2s"><div class="g"><img src="assets/glyph/xz_gold.png" alt=""></div><div class="pin"></div><div class="nm">小篆</div><div class="py">xiǎozhuàn</div><div class="era">秦</div><div class="dt">前221年 书同文</div></div>
-    <div class="tl-node rv a-pop" style="left:1380px;--d:2.6s"><div class="g"><img src="assets/glyph/ls_gold.png" alt=""></div><div class="pin"></div><div class="nm">隶书</div><div class="py">lìshū</div><div class="era">汉</div><div class="dt">今文字开始</div></div>
-    <div class="tl-node rv a-pop" style="left:1660px;--d:3.0s"><div class="g"><img src="assets/img/tu_gold_s.png" alt="" style="max-height:200px"></div><div class="pin" style="background:var(--gold)"></div><div class="nm">楷书</div><div class="py">kǎishū</div><div class="era">魏晋以后</div><div class="dt">今天的写法</div></div>
-    <div class="abs center rv" style="left:0;right:0;top:930px;--d:3.6s"><div class="h-s"><span class="gold">图画 → 笔画</span>　　<span class="gold">复杂 → 简单</span></div></div>
+    <div class="tl-node rv a-pop" style="left:330px;--d:1.0s"><div class="g"><img src="assets/glyph/jgw_gold.png" alt=""></div><div class="pin"></div><div class="nm">甲骨文</div><div class="py">jiǎgǔwén</div><div class="era">商</div><div class="dt">约前13–前11世纪</div></div>
+    <div class="tl-node rv a-pop" style="left:750px;--d:1.5s"><div class="g"><img src="assets/glyph/jw_gold.png" alt=""></div><div class="pin"></div><div class="nm">金文</div><div class="py">jīnwén</div><div class="era">商 · 周</div><div class="dt">铸在青铜器上</div></div>
+    <div class="tl-node rv a-pop" style="left:1170px;--d:2.0s"><div class="g"><img src="assets/glyph/xz_gold.png" alt=""></div><div class="pin"></div><div class="nm">小篆</div><div class="py">xiǎozhuàn</div><div class="era">秦</div><div class="dt">前221年 书同文</div></div>
+    <div class="tl-node rv a-pop" style="left:1590px;--d:2.5s"><div class="g"><img src="assets/img/tu_gold_s.png" alt="" style="max-height:200px"></div><div class="pin" style="background:var(--gold)"></div><div class="nm">今天</div><div class="py">jīntiān</div><div class="era">楷书 kǎishū</div><div class="dt">今天的写法</div></div>
+    <div class="abs center rv" style="left:0;right:0;top:930px;--d:3.1s"><div class="h-s"><span class="gold">图画 → 笔画</span>　　<span class="gold">复杂 → 简单</span></div></div>
   </div>
-  <div class="credit">甲骨文、金文、小篆字形：《汉字文化》第152页 · 简帛、隶书为示意摹写</div>
-  <template class="note"><b>第2位 · 约30秒</b> 从左到右走一遍：商 → 周 → 战国 → 秦 → 汉 → 今天。<br><span class="kw">从图画到笔画</span><span class="kw">从复杂到简单</span></template>
+  <div class="credit">甲骨文、金文、小篆字形：《汉字文化》第152页</div>
+  <template class="note"><b>第2位 · 约30秒</b> 从左到右走一遍：商（甲骨文）→ 周（金文）→ 秦（小篆）→ 今天。<br><span class="kw">从图画到笔画</span><span class="kw">从复杂到简单</span></template>
 </section>
 
 <!-- 08 · KNIFE -->
@@ -224,28 +236,25 @@
     <div class="abs" style="right:150px;top:720px;display:flex;align-items:center;gap:30px">
       <img class="rv a-pop" src="assets/glyph/jw_gold.png" style="height:200px;--d:1.4s" alt="">
       <span class="h-s gold rv" style="--d:1.7s">→</span>
-      <img class="rv a-pop" src="assets/glyph/zg_gold.png" style="height:200px;--d:2s" alt="">
-      <span class="h-s gold rv" style="--d:2.3s">→</span>
       <img class="rv a-pop" src="assets/glyph/xz_gold.png" style="height:200px;--d:2.6s" alt="">
     </div>
-    <div class="abs small rv" style="right:150px;top:940px;--d:3s">土堆 → 一个点 → 一短横</div>
+    <div class="abs small rv" style="right:150px;top:940px;--d:3s">金文的实心土堆 → 小篆的一短横</div>
   </div>
   <div class="credit">秦代竹简（睡虎地秦墓出土）· Wikimedia Commons (CC0)</div>
-  <template class="note"><b>第2位 · 约20秒</b> 毛笔写在竹简上 → 土堆变成点 → 点变成一短横 → 小篆、隶书、楷书。</template>
+  <template class="note"><b>第2位 · 约20秒</b> 用毛笔写字，为了写得快，土堆越来越小 → 小篆里变成了一短横。</template>
 </section>
 
 <!-- 11 · MORPH (one glyph, 3000 years) -->
 <section class="scene" data-chapter="变" data-member="2" data-transition="zoom">
   <div class="bg"><video data-src="assets/video/dust.mp4" data-m="assets/video/dust_720.mp4" poster="assets/img/poster/dust.jpg" muted loop playsinline style="opacity:.7"></video></div>
   <div class="layer center">
-    <div class="morph" style="--n:6;--cycle:13.2s">
+    <div class="morph n4" style="--n:4;--cycle:9.6s">
       <img src="assets/glyph/jgw_gold.png" style="--i:0" alt=""><img src="assets/glyph/jw_gold.png" style="--i:1" alt="">
-      <img src="assets/glyph/zg_gold.png" style="--i:2" alt=""><img src="assets/glyph/xz_gold.png" style="--i:3" alt="">
-      <img src="assets/glyph/ls_gold.png" style="--i:4" alt=""><img src="assets/img/tu_gold_s.png" style="--i:5" alt="">
+      <img src="assets/glyph/xz_gold.png" style="--i:2" alt=""><img src="assets/img/tu_gold_s.png" style="--i:3" alt="">
     </div>
-    <div class="morph-labels" style="position:relative;width:900px;height:80px;margin-top:30px;--n:6;--cycle:13.2s">
-      <div class="h-s" style="--i:0">甲骨文 · 商</div><div class="h-s" style="--i:1">金文 · 周</div><div class="h-s" style="--i:2">简帛 · 战国</div>
-      <div class="h-s" style="--i:3">小篆 · 秦</div><div class="h-s" style="--i:4">隶书 · 汉</div><div class="h-s" style="--i:5">楷书 · 今天</div>
+    <div class="morph-labels n4" style="position:relative;width:900px;height:80px;margin-top:30px;--n:4;--cycle:9.6s">
+      <div class="h-s" style="--i:0">甲骨文 · 商</div><div class="h-s" style="--i:1">金文 · 周</div>
+      <div class="h-s" style="--i:2">小篆 · 秦</div><div class="h-s" style="--i:3">楷书 · 今天</div>
     </div>
     <div class="body rv" style="--d:1.2s;margin-top:40px">字形变了，意思没变：<span class="gold">下面一横，一直是“地面”</span></div>
   </div>
@@ -279,7 +288,8 @@
       <img class="rv a-stamp" src="assets/img/seal_3.png" style="width:130px;--d:.5s" alt="">
       <div class="title rv" style="--d:.8s;margin-top:30px">土的家族</div>
       <div class="line" style="margin:34px 0"></div>
-      <div class="who rv" style="--d:1.3s">第叁位 · <b>____</b> · 汉字家族与意义</div>
+      <div class="who rv" style="--d:1.3s">第叁位 · <b data-name="3">____</b> · 学号 <b data-id="3">________</b></div>
+      <div class="who rv" style="--d:1.5s;margin-top:14px">汉字家族与意义</div>
     </div>
   </div>
   <template class="note"><b>第3位</b> “谢谢____。我是____，我讲第三个故事：‘土’的家族。”</template>
@@ -351,7 +361,8 @@
       <img class="rv a-stamp" src="assets/img/seal_4.png" style="width:130px;--d:.5s" alt="">
       <div class="title rv" style="--d:.8s;margin-top:30px">从土神到国家</div>
       <div class="line" style="margin:34px 0"></div>
-      <div class="who rv" style="--d:1.3s">第肆位 · <b>____</b> · 汉字的文化意义</div>
+      <div class="who rv" style="--d:1.3s">第肆位 · <b data-name="4">____</b> · 学号 <b data-id="4">________</b></div>
+      <div class="who rv" style="--d:1.5s;margin-top:14px">汉字的文化意义</div>
     </div>
   </div>
   <div class="credit">北京中山公园 社稷坛 · Wikimedia Commons (CC BY-SA 4.0)</div>
@@ -454,7 +465,8 @@
       <img class="rv a-stamp" src="assets/img/seal_5.png" style="width:130px;--d:.5s" alt="">
       <div class="title rv" style="--d:.8s;margin-top:30px">土是根</div>
       <div class="line" style="margin:34px 0"></div>
-      <div class="who rv" style="--d:1.3s">第伍位 · <b>____</b> · 土与人 · 文化比较</div>
+      <div class="who rv" style="--d:1.3s">第伍位 · <b data-name="5">____</b> · 学号 <b data-id="5">________</b></div>
+      <div class="who rv" style="--d:1.5s;margin-top:14px">土与人 · 文化比较</div>
     </div>
   </div>
   <div class="credit">视频：陕西咸阳（秦都）渭河 —— 黄河最大的支流 · Wikimedia Commons (CC BY-SA 4.0)</div>
@@ -579,7 +591,7 @@
         · 第二章：汉字形体的演变
         <div class="h-s gold" style="margin-top:22px">补充文献</div>
         许慎《说文解字》 · 《左传·僖公二十三年》 · 《汉书·元帝纪》 · 应劭《风俗通义》 · 《诗经·小雅·北山》 · 《古兰经》30:20
-        <div class="small" style="margin-top:14px">简帛、隶书字形为示意摹写；“坐＝两个人坐在土上”是记忆方法，不是字源；女娲造人是神话传说。</div>
+        <div class="small" style="margin-top:14px">字形全部来自教材第152页；“坐＝两个人坐在土上”是记忆方法，不是字源；女娲造人是神话传说。</div>
       </div>
       <div class="srcs">
         <div class="h-s gold">图片与视频来源</div>
@@ -600,11 +612,11 @@
       <div>
         <div class="h-s gold">成员分工</div>
         <table class="roles">
-          <tr><td>第1位</td><td>____<br><small>学号 ________</small></td><td>汉字介绍 · 字源（象形）</td></tr>
-          <tr><td>第2位</td><td>____<br><small>学号 ________</small></td><td>字形演变 · 字形与字义</td></tr>
-          <tr><td>第3位</td><td>____<br><small>学号 ________</small></td><td>汉字家族 · 词义变化</td></tr>
-          <tr><td>第4位</td><td>____<br><small>学号 ________</small></td><td>文化内涵：社稷、五色土 · 联系当代</td></tr>
-          <tr><td>第5位</td><td>____<br><small>学号 ________</small></td><td>文化内涵：女娲、乡土 · 文化比较 · 总结</td></tr>
+          <tr><td>第1位</td><td><span data-name="1">____</span><br><small>学号 <span data-id="1">________</span></small></td><td>汉字介绍 · 字源（象形）</td></tr>
+          <tr><td>第2位</td><td><span data-name="2">____</span><br><small>学号 <span data-id="2">________</span></small></td><td>字形演变 · 字形与字义</td></tr>
+          <tr><td>第3位</td><td><span data-name="3">____</span><br><small>学号 <span data-id="3">________</span></small></td><td>汉字家族 · 词义变化</td></tr>
+          <tr><td>第4位</td><td><span data-name="4">____</span><br><small>学号 <span data-id="4">________</span></small></td><td>文化内涵：社稷、五色土 · 联系当代</td></tr>
+          <tr><td>第5位</td><td><span data-name="5">____</span><br><small>学号 <span data-id="5">________</span></small></td><td>文化内涵：女娲、乡土 · 文化比较 · 总结</td></tr>
         </table>
       </div>
     </div>
@@ -612,6 +624,7 @@
   <template class="note">最后一页：教材页码、资料来源、成员分工（老师要求）。</template>
 </section>
 
+<div id="who-badge" aria-live="polite"><img alt=""><span class="wb-n"></span><span class="wb-name"></span><span class="wb-id"></span></div>
 <div id="grain"></div><div id="vignette"></div>
 </div>
 
@@ -620,8 +633,8 @@
     <img src="assets/img/seal_tu.png" alt="" class="in-seal">
     <div class="in-title">一把土</div>
     <div class="in-sub">从一个小土堆，到一个文明 · Tǔ</div>
-    <div class="in-group">汉字：<b>土 tǔ</b>　·　第 <b>__</b> 组</div>
-    <div class="in-members"><span>____ · ________</span><span>____ · ________</span><span>____ · ________</span><span>____ · ________</span><span>____ · ________</span></div>
+    <div class="in-group">汉字：<b>土 tǔ</b>　·　第 <b data-group>__</b> 组</div>
+    <div class="in-members"><span><b data-name="1">____</b> · <i data-id="1">________</i></span><span><b data-name="2">____</b> · <i data-id="2">________</i></span><span><b data-name="3">____</b> · <i data-id="3">________</i></span><span><b data-name="4">____</b> · <i data-id="4">________</i></span><span><b data-name="5">____</b> · <i data-id="5">________</i></span></div>
     <div class="in-bar"><i id="in-fill"></i></div>
     <div class="in-pct" id="in-pct">正在加载 · Loading…</div>
     <button id="in-start" disabled>开始 · Start · ابدأ</button>
