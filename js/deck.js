@@ -23,7 +23,13 @@
 
   // ---------- lighter video variants on phones, small screens or data-saver
   const small = matchMedia('(max-width: 1100px), (pointer: coarse)').matches || !!(navigator.connection && navigator.connection.saveData);
-  document.querySelectorAll('video[data-m]').forEach(v => { v.src = small ? v.dataset.m : v.dataset.src; });
+  document.querySelectorAll('video').forEach(v => {
+    v.dataset.url = v.dataset.m ? (small ? v.dataset.m : v.dataset.src) : (v.getAttribute('src') || '');
+    v.removeAttribute('src'); v.preload = 'none';
+  });
+  if (small) document.querySelectorAll('img[data-mimg]').forEach(im => { im.src = im.dataset.mimg; });
+  const attach = (v, eager) => { if (!v.getAttribute('src') && v.dataset.url) { v.src = v.dataset.url; } if (eager) v.preload = 'auto'; };
+  const detach = (v) => { if (v.getAttribute('src')) { v.pause(); v.removeAttribute('src'); try { v.load(); } catch (e) {} } };
 
   // ---------- split text into characters for .rv-chars
   document.querySelectorAll('.rv-chars').forEach(el => {
@@ -42,7 +48,8 @@
     let L = 1200; try { L = Math.ceil(p.getTotalLength()); } catch (e) {}
     p.style.setProperty('--len', L);
   });
-  prepDraw(document);
+  const drawn = new WeakSet();
+  const prepScene = (sc) => { if (!drawn.has(sc)) { prepDraw(sc); drawn.add(sc); } };
 
   // ---------- chapter dots
   const dots = document.getElementById('dots');
@@ -59,10 +66,12 @@
 
   // ---------- media control
   const media = (sc, play) => sc.querySelectorAll('video').forEach(v => {
-    if (play) { try { v.currentTime = parseFloat(v.dataset.start || 0); } catch (e) {} v.muted = true; const p = v.play(); if (p) p.catch(() => {}); }
+    if (play) { attach(v, true); try { v.currentTime = parseFloat(v.dataset.start || 0); } catch (e) {} v.muted = true; const p = v.play(); if (p) p.catch(() => {}); }
     else v.pause();
   });
-  const preload = (i) => { const sc = scenes[i]; if (!sc) return; sc.querySelectorAll('video[preload="none"]').forEach(v => { v.preload = 'auto'; v.load(); }); };
+  const preload = (i) => { const sc = scenes[i]; if (!sc) return; sc.querySelectorAll('video').forEach(v => attach(v, true)); };
+  // keep media only for the current scene and its neighbours
+  const trim = (i, keep) => scenes.forEach((sc, j) => { if (Math.abs(j - i) > 2 && sc !== keep) sc.querySelectorAll('video').forEach(detach); });
 
   // ---------- steps
   const stepsOf = (sc) => Math.max(0, ...[...sc.querySelectorAll('[data-step]')].map(e => +e.dataset.step));
@@ -91,10 +100,10 @@
     stage.dataset.tr = tr; stage.dataset.dir = dir > 0 ? 'fwd' : 'back';
     if (prev) { prev.classList.remove('is-active'); prev.classList.add('is-leaving'); }
     next.classList.remove('is-leaving'); void next.offsetWidth; // restart CSS animations
-    next.classList.add('is-active');
+    next.classList.add('is-active'); prepScene(next);
     cur = i; step = dir > 0 ? 0 : stepsOf(next);
     applySteps(next); media(next, true); updateHud();
-    preload(i + 1); preload(i + 2);
+    preload(i + 1); trim(i, prev);
     setTimeout(() => { if (prev) { prev.classList.remove('is-leaving'); media(prev, false); } busy = false; }, 1100);
   }
   function next() {
@@ -161,7 +170,6 @@
     if (started) return; started = true;
     if (!matchMedia('(pointer: coarse)').matches) toggleFS();
     // prime every video inside this user gesture so iOS allows later playback
-    document.querySelectorAll('video').forEach(v => { v.muted = true; if (v.preload !== 'none') { const p = v.play(); if (p) p.then(() => { if (!v.closest('.scene.is-active')) v.pause(); }).catch(() => {}); } });
     intro.classList.add('gone');
     const h = parseInt(location.hash.slice(1), 10);
     go(Number.isFinite(h) && h >= 1 && h <= N ? h - 1 : 0, 1);
@@ -174,15 +182,14 @@
     ['400 40px "Ma Shan Zheng"', '400 40px "Noto Serif SC"', '700 40px "Noto Serif SC"', 'italic 400 40px "Cormorant Garamond"', '400 40px "Noto Naskh Arabic"']
       .forEach(f => jobs.push(document.fonts.load(f, fontText).catch(() => {})));
     // images of the first scenes first, the rest keep loading in the background
-    const imgs = [...document.querySelectorAll('.scene img')];
-    imgs.forEach((im, k) => { if (k < 24) jobs.push((im.decode ? im.decode() : Promise.resolve()).catch(() => {})); });
-    const firstVid = scenes[0].querySelector('video');
+    const h0 = parseInt(location.hash.slice(1), 10), first = Number.isFinite(h0) && h0 >= 1 && h0 <= N ? h0 - 1 : 0;
+    [first, first + 1].forEach(k => scenes[k] && scenes[k].querySelectorAll('img').forEach(im => jobs.push((im.decode ? im.decode() : Promise.resolve()).catch(() => {}))));
+    const firstVid = scenes[first].querySelector('video'); if (firstVid) attach(firstVid, true);
     if (firstVid) jobs.push(new Promise(r => { if (firstVid.readyState >= 3) r(); firstVid.addEventListener('canplay', r, { once: true }); firstVid.addEventListener('error', r, { once: true }); }));
     let done = 0; const total = jobs.length;
     jobs.forEach(j => j.then(() => { done++; const p = Math.round(done / total * 100); fill.style.width = p + '%'; pct.textContent = p + '%'; }));
     await Promise.race([Promise.all(jobs), new Promise(r => setTimeout(r, 15000))]);
     fill.style.width = '100%'; pct.textContent = '准备好了 · Ready'; btn.disabled = false; btn.focus();
-    preload(1); preload(2);
   })();
   window.__deck = { go, next, prev, get cur() { return cur; }, get step() { return step; }, N };
 })();

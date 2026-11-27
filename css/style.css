@@ -21,6 +21,8 @@ body.idle, body.idle * { cursor: none !important; }
 .scene { position: absolute; inset: 0; overflow: hidden; visibility: hidden; opacity: 0; z-index: 1; }
 .scene.is-active { visibility: visible; opacity: 1; z-index: 3; }
 .scene.is-leaving { visibility: visible; z-index: 2; }
+/* only the current (and outgoing) scene is rendered: keeps phone memory low */
+.scene:not(.is-active):not(.is-leaving) { display: none; }
 
 /* ---------- transitions */
 #stage[data-tr="fade"] .scene.is-active { animation: tr-fade-in 1.1s var(--ease) both; }
@@ -254,3 +256,13 @@ body.show-grid #stage::before { content: ''; position: absolute; inset: 0; z-ind
 #in-start:not(:disabled):hover, #in-start:focus-visible { transform: translateY(-2px); box-shadow: 0 14px 50px rgba(201,162,74,.4); outline: none; }
 .in-hint { font-size: 12px; color: rgba(243,234,216,.42); letter-spacing: .06em; }
 @media (pointer: coarse) { .in-hint { display: none; } }
+
+/* ---------- phones & tablets: same look, lighter on memory/GPU */
+@media (pointer: coarse), (max-width: 1100px) {
+  #grain { inset: -8%; mix-blend-mode: normal; opacity: .05; }
+  .glass { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(23,17,13,.82); }
+  @keyframes tr-fade-in { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: none; } }
+  @keyframes tr-fade-out { from { opacity: 1; } to { opacity: 0; transform: scale(.985); } }
+  @keyframes tr-zoom-out { to { opacity: 0; transform: scale(1.35); } }
+  .bg > img, .bg > video, .par { will-change: auto; }
+}
