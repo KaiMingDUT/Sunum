@@ -72,7 +72,7 @@
   // ---------- chapter dots
   const dots = document.getElementById('dots');
   const chapters = [...new Set(scenes.map(s => s.dataset.chapter))];
-  const chapterColor = { '形': '#2F5D50', '变': '#9E2B25', '族': '#E8E1D3', '国': '#0E0C0B', '根': '#C9A24A', '源': '#7a6a55' };
+  const chapterColor = { '识': '#2F5D50', '变': '#9E2B25', '形': '#E8E1D3', '文': '#0E0C0B', '今': '#C9A24A' };
   chapters.forEach(c => {
     const b = document.createElement('button'); b.className = 'dot'; b.dataset.ch = c; b.title = c;
     b.style.setProperty('--c', chapterColor[c] || '#888'); b.textContent = c;
@@ -149,7 +149,7 @@
     else if (k === 'n' || k === 'N') document.body.classList.toggle('show-notes');
     else if (k === 'b' || k === 'B' || k === '.') document.body.classList.toggle('blackout');
     else if (k === 'g' || k === 'G') document.body.classList.toggle('show-grid');
-    else if (/^[1-5]$/.test(k) && e.altKey) { const ch = ['形', '变', '族', '国', '根'][+k - 1]; go(scenes.findIndex(s => s.dataset.chapter === ch)); }
+    else if (/^[1-5]$/.test(k) && e.altKey) { const ch = ['识', '变', '形', '文', '今'][+k - 1]; go(scenes.findIndex(s => s.dataset.chapter === ch)); }
   });
   const toggleFS = () => { try { const r = !document.fullscreenElement ? document.documentElement.requestFullscreen?.() : document.exitFullscreen?.(); r?.catch?.(() => {}); } catch (e) {} };
   document.getElementById('btn-next').onclick = () => started && next();
