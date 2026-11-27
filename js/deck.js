@@ -1,0 +1,188 @@
+/* 土 · Cinematic deck engine — no dependencies, works from file:// */
+(() => {
+  const stage = document.getElementById('stage');
+  const scenes = [...document.querySelectorAll('.scene')];
+  const N = scenes.length;
+  let cur = -1, step = 0, busy = false;
+
+  // ---------- 16:9 fit
+  const fit = () => {
+    const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+    stage.style.transform = `translate(-50%,-50%) scale(${s})`;
+  };
+  addEventListener('resize', fit); fit();
+
+  // ---------- Safari / iOS: VP9 alpha unsupported -> use the still brush image with a wipe reveal
+  const ua = navigator.userAgent;
+  const isSafari = /Safari/.test(ua) && !/Chrome|Chromium|CriOS|Edg|Android/.test(ua) || /iPhone|iPad|iPod/.test(ua);
+  if (isSafari) document.querySelectorAll('video[src$="brush_tu.webm"]').forEach(v => {
+    const im = document.createElement('img'); im.src = 'assets/img/tu_gold.png'; im.alt = '土';
+    im.className = (v.className + ' rv a-wipe-down').trim(); im.setAttribute('style', v.getAttribute('style') || '');
+    im.style.setProperty('--t', '2.4s'); im.style.objectFit = 'contain'; v.replaceWith(im);
+  });
+
+  // ---------- lighter video variants on phones, small screens or data-saver
+  const small = matchMedia('(max-width: 1100px), (pointer: coarse)').matches || !!(navigator.connection && navigator.connection.saveData);
+  document.querySelectorAll('video[data-m]').forEach(v => { v.src = small ? v.dataset.m : v.dataset.src; });
+
+  // ---------- split text into characters for .rv-chars
+  document.querySelectorAll('.rv-chars').forEach(el => {
+    const base = parseFloat(getComputedStyle(el).getPropertyValue('--d')) || 0;
+    const gap = parseFloat(el.dataset.gap || 0.06);
+    const txt = el.textContent; el.textContent = ''; el.setAttribute('aria-label', txt);
+    [...txt].forEach((ch, i) => {
+      const s = document.createElement('span'); s.className = 'ch'; s.setAttribute('aria-hidden', 'true');
+      s.textContent = ch === ' ' ? ' ' : ch; s.style.setProperty('--cd', (base + i * gap).toFixed(2) + 's');
+      el.appendChild(s);
+    });
+  });
+
+  // ---------- SVG path drawing: measure lengths
+  const prepDraw = (root) => root.querySelectorAll('.draw path, .draw line, .draw polyline, .draw ellipse, .draw circle, .draw rect').forEach(p => {
+    let L = 1200; try { L = Math.ceil(p.getTotalLength()); } catch (e) {}
+    p.style.setProperty('--len', L);
+  });
+  prepDraw(document);
+
+  // ---------- chapter dots
+  const dots = document.getElementById('dots');
+  const chapters = [...new Set(scenes.map(s => s.dataset.chapter))];
+  const chapterColor = { '形': '#2F5D50', '变': '#9E2B25', '族': '#E8E1D3', '国': '#0E0C0B', '根': '#C9A24A', '源': '#7a6a55' };
+  chapters.forEach(c => {
+    const b = document.createElement('button'); b.className = 'dot'; b.dataset.ch = c; b.title = c;
+    b.style.setProperty('--c', chapterColor[c] || '#888'); b.textContent = c;
+    b.onclick = () => go(scenes.findIndex(s => s.dataset.chapter === c));
+    dots.appendChild(b);
+  });
+  const counter = document.getElementById('counter');
+  const notes = document.getElementById('notes');
+
+  // ---------- media control
+  const media = (sc, play) => sc.querySelectorAll('video').forEach(v => {
+    if (play) { try { v.currentTime = parseFloat(v.dataset.start || 0); } catch (e) {} v.muted = true; const p = v.play(); if (p) p.catch(() => {}); }
+    else v.pause();
+  });
+  const preload = (i) => { const sc = scenes[i]; if (!sc) return; sc.querySelectorAll('video[preload="none"]').forEach(v => { v.preload = 'auto'; v.load(); }); };
+
+  // ---------- steps
+  const stepsOf = (sc) => Math.max(0, ...[...sc.querySelectorAll('[data-step]')].map(e => +e.dataset.step));
+  const applySteps = (sc) => {
+    sc.querySelectorAll('[data-step]').forEach(e => e.classList.toggle('on', +e.dataset.step <= step));
+    sc.querySelectorAll('[data-until]').forEach(e => e.classList.toggle('off', step >= +e.dataset.until));
+    sc.dataset.stepNow = step;
+  };
+
+  const updateHud = () => {
+    const sc = scenes[cur];
+    counter.textContent = `${String(cur + 1).padStart(2, '0')} / ${N}`;
+    dots.querySelectorAll('.dot').forEach(d => d.classList.toggle('active', d.dataset.ch === sc.dataset.chapter));
+    const tpl = sc.querySelector('template.note');
+    notes.innerHTML = tpl ? tpl.innerHTML : '';
+    document.body.dataset.member = sc.dataset.member || '';
+    location.hash = cur + 1;
+  };
+
+  // ---------- go to scene
+  function go(i, dir = 1) {
+    if (i < 0 || i >= N || i === cur || busy) return;
+    const prev = scenes[cur], next = scenes[i];
+    const tr = (dir > 0 ? next.dataset.transition : (prev && prev.dataset.transition)) || 'fade';
+    busy = true;
+    stage.dataset.tr = tr; stage.dataset.dir = dir > 0 ? 'fwd' : 'back';
+    if (prev) { prev.classList.remove('is-active'); prev.classList.add('is-leaving'); }
+    next.classList.remove('is-leaving'); void next.offsetWidth; // restart CSS animations
+    next.classList.add('is-active');
+    cur = i; step = dir > 0 ? 0 : stepsOf(next);
+    applySteps(next); media(next, true); updateHud();
+    preload(i + 1); preload(i + 2);
+    setTimeout(() => { if (prev) { prev.classList.remove('is-leaving'); media(prev, false); } busy = false; }, 1100);
+  }
+  function next() {
+    const sc = scenes[cur];
+    if (step < stepsOf(sc)) { step++; applySteps(sc); return; }
+    go(cur + 1, 1);
+  }
+  function prev() {
+    const sc = scenes[cur];
+    if (step > 0) { step--; applySteps(sc); return; }
+    go(cur - 1, -1);
+  }
+
+  // ---------- input
+  addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea')) return;
+    if (!started) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!btn.disabled) begin(); } return; }
+    const k = e.key;
+    if (['ArrowRight', 'PageDown', ' ', 'Enter', 'ArrowDown'].includes(k)) { e.preventDefault(); next(); }
+    else if (['ArrowLeft', 'PageUp', 'Backspace', 'ArrowUp'].includes(k)) { e.preventDefault(); prev(); }
+    else if (k === 'Home') go(0, -1);
+    else if (k === 'End') go(N - 1, 1);
+    else if (k === 'f' || k === 'F') toggleFS();
+    else if (k === 'n' || k === 'N') document.body.classList.toggle('show-notes');
+    else if (k === 'b' || k === 'B' || k === '.') document.body.classList.toggle('blackout');
+    else if (k === 'g' || k === 'G') document.body.classList.toggle('show-grid');
+    else if (/^[1-5]$/.test(k) && e.altKey) { const ch = ['形', '变', '族', '国', '根'][+k - 1]; go(scenes.findIndex(s => s.dataset.chapter === ch)); }
+  });
+  const toggleFS = () => { try { const r = !document.fullscreenElement ? document.documentElement.requestFullscreen?.() : document.exitFullscreen?.(); r?.catch?.(() => {}); } catch (e) {} };
+  document.getElementById('btn-next').onclick = () => started && next();
+  document.getElementById('btn-prev').onclick = () => started && prev();
+  document.getElementById('btn-fs').onclick = toggleFS;
+  document.getElementById('btn-notes').onclick = () => document.body.classList.toggle('show-notes');
+  stage.addEventListener('click', e => { if (!started || e.target.closest('a,button,video[controls]')) return; next(); });
+  // touch swipe
+  let tx = null; addEventListener('touchstart', e => { tx = e.touches[0].clientX; document.body.classList.remove('idle'); clearTimeout(idle); idle = setTimeout(() => document.body.classList.add('idle'), 3500); }, { passive: true });
+  addEventListener('touchend', e => { if (tx == null || !started) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) (dx < 0 ? next : prev)(); tx = null; });
+
+  // ---------- parallax (pointer) + idle cursor
+  let idle; const root = document.documentElement;
+  addEventListener('mousemove', e => {
+    root.style.setProperty('--mx', (e.clientX / innerWidth - 0.5).toFixed(3));
+    root.style.setProperty('--my', (e.clientY / innerHeight - 0.5).toFixed(3));
+    document.body.classList.remove('idle'); clearTimeout(idle); idle = setTimeout(() => document.body.classList.add('idle'), 2200);
+  });
+  // gentle autonomous drift when the mouse is still (projector mode)
+  let t0 = performance.now();
+  const drift = (t) => {
+    if (document.body.classList.contains('idle')) {
+      const s = (t - t0) / 1000;
+      root.style.setProperty('--mx', (Math.sin(s * 0.13) * 0.35).toFixed(3));
+      root.style.setProperty('--my', (Math.cos(s * 0.11) * 0.25).toFixed(3));
+    }
+    requestAnimationFrame(drift);
+  };
+  requestAnimationFrame(drift);
+  idle = setTimeout(() => document.body.classList.add('idle'), 2200);
+
+  // ---------- start screen: preload, then one tap (unlocks video on iOS, focus, fullscreen)
+  let started = false;
+  const intro = document.getElementById('intro'), btn = document.getElementById('in-start');
+  const fill = document.getElementById('in-fill'), pct = document.getElementById('in-pct');
+  const begin = () => {
+    if (started) return; started = true;
+    if (!matchMedia('(pointer: coarse)').matches) toggleFS();
+    // prime every video inside this user gesture so iOS allows later playback
+    document.querySelectorAll('video').forEach(v => { v.muted = true; if (v.preload !== 'none') { const p = v.play(); if (p) p.then(() => { if (!v.closest('.scene.is-active')) v.pause(); }).catch(() => {}); } });
+    intro.classList.add('gone');
+    const h = parseInt(location.hash.slice(1), 10);
+    go(Number.isFinite(h) && h >= 1 && h <= N ? h - 1 : 0, 1);
+    stage.focus?.();
+  };
+  btn.addEventListener('click', e => { e.stopPropagation(); begin(); });
+  (async () => {
+    const jobs = [];
+    const fontText = document.body.innerText.slice(0, 4000);
+    ['400 40px "Ma Shan Zheng"', '400 40px "Noto Serif SC"', '700 40px "Noto Serif SC"', 'italic 400 40px "Cormorant Garamond"', '400 40px "Noto Naskh Arabic"']
+      .forEach(f => jobs.push(document.fonts.load(f, fontText).catch(() => {})));
+    // images of the first scenes first, the rest keep loading in the background
+    const imgs = [...document.querySelectorAll('.scene img')];
+    imgs.forEach((im, k) => { if (k < 24) jobs.push((im.decode ? im.decode() : Promise.resolve()).catch(() => {})); });
+    const firstVid = scenes[0].querySelector('video');
+    if (firstVid) jobs.push(new Promise(r => { if (firstVid.readyState >= 3) r(); firstVid.addEventListener('canplay', r, { once: true }); firstVid.addEventListener('error', r, { once: true }); }));
+    let done = 0; const total = jobs.length;
+    jobs.forEach(j => j.then(() => { done++; const p = Math.round(done / total * 100); fill.style.width = p + '%'; pct.textContent = p + '%'; }));
+    await Promise.race([Promise.all(jobs), new Promise(r => setTimeout(r, 15000))]);
+    fill.style.width = '100%'; pct.textContent = '准备好了 · Ready'; btn.disabled = false; btn.focus();
+    preload(1); preload(2);
+  })();
+  window.__deck = { go, next, prev, get cur() { return cur; }, get step() { return step; }, N };
+})();
