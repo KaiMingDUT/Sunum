@@ -314,3 +314,19 @@ body.show-grid #stage::before { content: ''; position: absolute; inset: 0; z-ind
 #who-badge .wb-id { color: var(--paper2); font-family: var(--latin); font-size: 22px; letter-spacing: .06em; }
 
 .tl-node .g img.plate { max-height: 215px; max-width: 175px; border-radius: 8px; border: 1px solid rgba(201,162,74,.55); filter: drop-shadow(0 10px 24px rgba(0,0,0,.6)); }
+
+/* five-script comparison */
+.cmp { position: absolute; left: 120px; right: 120px; top: 250px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 22px; }
+.cmp .col { background: rgba(23,17,13,.72); border: 1px solid rgba(201,162,74,.35); border-radius: 18px; padding: 20px 20px 18px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.cmp .g { height: 150px; display: flex; align-items: center; justify-content: center; }
+.cmp .g img { max-height: 140px; max-width: 150px; }
+.cmp .g img.plate { max-height: 150px; border-radius: 6px; border: 1px solid rgba(201,162,74,.5); }
+.cmp b { font-size: 40px; margin-top: 10px; color: var(--paper); }
+.cmp i { font-family: var(--latin); font-size: 23px; color: var(--gold2); margin-bottom: 8px; }
+.cmp p { margin: 8px 0 0; font-size: 23px; line-height: 1.45; color: var(--paper2); width: 100%; text-align: left; }
+.cmp em { display: inline-block; font-style: normal; font-size: 18px; color: var(--ink); background: var(--gold); border-radius: 6px; padding: 1px 8px; margin-right: 8px; vertical-align: 2px; }
+.cmp-arrow-wrap { position: absolute; left: 120px; right: 120px; top: 800px; height: 46px; }
+.cmp-arrow { position: absolute; inset: 0; height: 46px; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(90deg, rgba(201,162,74,.15), rgba(201,162,74,.85)); clip-path: polygon(0 0, calc(100% - 40px) 0, 100% 50%, calc(100% - 40px) 100%, 0 100%); }
+.cmp-arrow span { font-size: 26px; font-weight: 700; color: var(--ink); letter-spacing: .2em; }
+.cmp-mark { position: absolute; left: 1150px; top: 862px; font-size: 20px; color: var(--gold); white-space: nowrap; }
