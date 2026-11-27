@@ -103,17 +103,18 @@
     next.classList.add('is-active'); prepScene(next);
     cur = i; step = dir > 0 ? 0 : stepsOf(next);
     applySteps(next); media(next, true); updateHud();
+    document.dispatchEvent(new CustomEvent('deck:scene', { detail: { index: i, scene: next, transition: tr, dir } }));
     preload(i + 1); trim(i, prev);
     setTimeout(() => { if (prev) { prev.classList.remove('is-leaving'); media(prev, false); } busy = false; }, 1100);
   }
   function next() {
     const sc = scenes[cur];
-    if (step < stepsOf(sc)) { step++; applySteps(sc); return; }
+    if (step < stepsOf(sc)) { step++; applySteps(sc); document.dispatchEvent(new CustomEvent('deck:step', { detail: { scene: sc, step, dir: 1 } })); return; }
     go(cur + 1, 1);
   }
   function prev() {
     const sc = scenes[cur];
-    if (step > 0) { step--; applySteps(sc); return; }
+    if (step > 0) { step--; applySteps(sc); document.dispatchEvent(new CustomEvent('deck:step', { detail: { scene: sc, step, dir: -1 } })); return; }
     go(cur - 1, -1);
   }
 
@@ -170,6 +171,7 @@
     if (started) return; started = true;
     if (!matchMedia('(pointer: coarse)').matches) toggleFS();
     // prime every video inside this user gesture so iOS allows later playback
+    document.dispatchEvent(new CustomEvent('deck:start'));   // inside the tap: unlocks audio on iOS
     intro.classList.add('gone');
     const h = parseInt(location.hash.slice(1), 10);
     go(Number.isFinite(h) && h >= 1 && h <= N ? h - 1 : 0, 1);

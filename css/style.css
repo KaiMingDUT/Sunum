@@ -266,3 +266,9 @@ body.show-grid #stage::before { content: ''; position: absolute; inset: 0; z-ind
   @keyframes tr-zoom-out { to { opacity: 0; transform: scale(1.35); } }
   .bg > img, .bg > video, .par { will-change: auto; }
 }
+
+/* sound toggles */
+.in-sound { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.in-sound button { font-family: var(--serif); font-size: 14px; letter-spacing: .08em; color: var(--paper); background: rgba(201,162,74,.12); border: 1px solid rgba(201,162,74,.5); border-radius: 20px; padding: 7px 16px; cursor: pointer; }
+[data-sound].off { opacity: .4; text-decoration: line-through; }
+.in-sound button.off { background: transparent; }

@@ -565,12 +565,15 @@
     <div class="in-bar"><i id="in-fill"></i></div>
     <div class="in-pct" id="in-pct">正在加载 · Loading…</div>
     <button id="in-start" disabled>开始 · Start · ابدأ</button>
-    <div class="in-hint">→ / 点击：下一步　·　← ：上一步　·　F：全屏　·　N：讲稿</div>
+    <div class="in-sound"><button data-sound="music" type="button">♪ 音乐 · Music</button><button data-sound="sfx" type="button">✦ 音效 · Effects</button></div>
+    <div class="in-hint">→ / 点击：下一步　·　← ：上一步　·　F：全屏　·　M：音乐　·　S：音效　·　N：讲稿</div>
   </div>
 </div>
 <div id="hud">
   <div id="dots"></div>
   <div class="ctrl">
+    <button data-sound="music" title="音乐 · Music (M)">♪</button>
+    <button data-sound="sfx" title="音效 · Sound effects (S)">✦</button>
     <button id="btn-notes" title="讲稿提示 (N)">N</button>
     <button id="btn-fs" title="全屏 (F)">⛶</button>
     <button id="btn-prev" title="上一步 (←)">‹</button>
@@ -581,5 +584,6 @@
 <div id="notes"></div>
 <div id="rotate">↻ 横屏观看效果最好 · أدِر الجوال أفقيًا</div>
 <script src="js/deck.js"></script>
+<script src="js/sound.js"></script>
 </body>
 </html>
