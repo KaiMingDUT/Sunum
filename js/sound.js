@@ -1,113 +1,119 @@
-/* 土 · Sound layer — ambient music + scene/step sound effects.
-   Listens to deck events (deck:start, deck:scene, deck:step). M = music on/off, S = effects on/off. */
+/* 土 · Sound layer — the group's chosen track, cut into parts:
+   bed (opening 0–12 s, then a seamless calm loop 12–52 s under the speakers), chapter stingers,
+   finale (bright section → climax) and a real Chinese gong on the last line.
+   Listens to deck events (deck:start, deck:scene, deck:step). M = music on/off, S = cues on/off. */
 (() => {
   const A = 'assets/audio/';
-  const SFX = ['whoosh', 'whoosh_deep', 'chime', 'brush', 'ink', 'rise', 'taiko', 'stamp', 'gong',
-    'pluck0', 'pluck1', 'pluck2', 'pluck3', 'pluck4', 'pluck5', 'pluck6'];
-  const MUSIC_VOL = 0.22, SFX_VOL = 0.55;          // music sits well under the speakers' voices
+  const BED_VOL = 0.24, DUCK = 0.08, CUE_VOL = 0.7, FINALE_VOL = 0.55;
   const store = { get(k, d) { try { const v = localStorage.getItem('tu-' + k); return v == null ? d : v === '1'; } catch (e) { return d; } },
                   set(k, v) { try { localStorage.setItem('tu-' + k, v ? '1' : '0'); } catch (e) {} } };
   let musicOn = store.get('music', true), sfxOn = store.get('sfx', true);
-  const httpOK = /^https?:$/.test(location.protocol);   // file:// cannot fetch or route media through Web Audio
-  let ctx = null, master, musicGain, sfxGain, buffers = {}, musicEl = null, started = false;
-  const fallback = {};                                    // HTMLAudio pools when Web Audio buffers are unavailable
-
-  // fetch effect files right away (http/https), decode once audio is unlocked by the Start tap
-  const raw = {};
-  if (httpOK && window.fetch) SFX.forEach(n => { raw[n] = fetch(A + n + '.mp3').then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }); });
+  const httpOK = /^https?:$/.test(location.protocol);   // file:// cannot fetch/decode → plain <audio> fallback
+  let ctx = null, master, bedGain, cueGain, started = false, bedSrc = null, mode = 'bed', chapterCount = 0;
+  const buf = {}, raw = {}, el = {};
+  const FILES = ['bed', 'sting_a', 'sting_b', 'finale', 'gong_real'];
   window.__sfxLog = [];
-  const timers = new Set();
-  const later = (ms, fn) => { const id = setTimeout(() => { timers.delete(id); fn(); }, ms); timers.add(id); };
-  const clearLater = () => { timers.forEach(clearTimeout); timers.clear(); };
+  window.__snd = () => ({ ctx: ctx && ctx.state, bedPlaying: !!bedSrc, bedVol: bedGain ? +bedGain.gain.value.toFixed(2) : (el.bed ? el.bed.volume : 0), mode, decoded: Object.keys(buf) });
+  if (httpOK && window.fetch) FILES.forEach(n => { raw[n] = fetch(A + n + '.m4a').then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }); });
+
+  const ramp = (g, v, sec) => { if (!g) return; const t = ctx.currentTime; g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(g.gain.value, t); g.gain.linearRampToValueAtTime(v, t + sec); };
+  const elFade = (a, v, sec) => { if (!a) return; const from = a.volume, t0 = performance.now(); const tick = () => { const k = Math.min(1, (performance.now() - t0) / (sec * 1000)); a.volume = from + (v - from) * k; if (k < 1) requestAnimationFrame(tick); }; tick(); };
 
   function init() {
     if (started) return; started = true;
     try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
     const AC = window.AudioContext || window.webkitAudioContext;
-    if (AC) {
+    if (AC && httpOK) {
       ctx = new AC();
       master = ctx.createGain(); master.connect(ctx.destination);
-      musicGain = ctx.createGain(); musicGain.gain.value = 0; musicGain.connect(master);
-      sfxGain = ctx.createGain(); sfxGain.gain.value = sfxOn ? SFX_VOL : 0; sfxGain.connect(master);
+      bedGain = ctx.createGain(); bedGain.gain.value = 0; bedGain.connect(master);
+      cueGain = ctx.createGain(); cueGain.gain.value = 1; cueGain.connect(master);
       ctx.resume?.();
-      // unlock iOS with a silent buffer inside the user gesture
       try { const b = ctx.createBuffer(1, 1, 22050), s = ctx.createBufferSource(); s.buffer = b; s.connect(ctx.destination); s.start(0); } catch (e) {}
+      FILES.forEach(n => (raw[n] || Promise.reject()).then(b => new Promise((ok, no) => ctx.decodeAudioData(b, ok, no)))
+        .then(d => { buf[n] = d; if (n === 'bed' && musicOn && mode === 'bed') startBed(0); }).catch(() => {}));
+    } else {
+      FILES.forEach(n => { const a = new Audio(A + n + '.m4a'); a.preload = 'auto'; el[n] = a; });
+      el.bed.loop = true; el.bed.volume = 0;
+      if (musicOn) startBed(0);
     }
-    // music: streamed <audio> (low memory), routed through Web Audio over http(s) so volume works on iOS
-    musicEl = new Audio(A + 'music.m4a'); musicEl.loop = true; musicEl.preload = 'auto';
-    if (ctx && httpOK) { try { ctx.createMediaElementSource(musicEl).connect(musicGain); } catch (e) {} }
-    else musicEl.volume = 0;
-    if (musicOn) startMusic();
-    // effects: decoded buffers over http(s); plain <audio> elements as a fallback (file://)
-    SFX.forEach(n => {
-      if (ctx && httpOK) {
-        (raw[n] || fetch(A + n + '.mp3').then(r => r.arrayBuffer())).then(b => new Promise((ok, no) => ctx.decodeAudioData(b, ok, no)))
-          .then(buf => { buffers[n] = buf; }).catch(() => { fallback[n] = new Audio(A + n + '.mp3'); });
-      } else { const el = new Audio(A + n + '.mp3'); el.preload = 'auto'; fallback[n] = el; }
-    });
     syncButtons();
   }
 
-  function fadeMusic(target, sec) {
-    if (ctx && httpOK) { const g = musicGain.gain, t = ctx.currentTime; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(target, t + sec); }
-    else if (musicEl) { const from = musicEl.volume, t0 = performance.now(); const tick = () => { const k = Math.min(1, (performance.now() - t0) / (sec * 1000)); musicEl.volume = from + (target - from) * k; if (k < 1) requestAnimationFrame(tick); }; tick(); }
+  // ---------- bed: opening, then loop 12–52 s
+  function startBed(offset) {
+    if (ctx) {
+      if (!buf.bed || bedSrc) { if (bedSrc) ramp(bedGain, BED_VOL, 2); return; }
+      bedSrc = ctx.createBufferSource(); bedSrc.buffer = buf.bed; bedSrc.loop = true;
+      bedSrc.loopStart = 12; bedSrc.loopEnd = Math.min(52, buf.bed.duration);
+      bedSrc.connect(bedGain); bedSrc.start(0, offset || 0); ramp(bedGain, BED_VOL, 2.5);
+    } else if (el.bed) { const p = el.bed.play(); if (p) p.catch(() => {}); elFade(el.bed, BED_VOL, 2.5); }
   }
-  function startMusic() { if (!musicEl) return; const p = musicEl.play(); if (p) p.catch(() => {}); fadeMusic(MUSIC_VOL, 3); }
-  function stopMusic() { fadeMusic(0, 0.8); setTimeout(() => { if (!musicOn && musicEl) musicEl.pause(); }, 900); }
+  function bedTo(v, sec) { if (ctx) ramp(bedGain, v, sec); else elFade(el.bed, v, sec); }
+  function stopBed() { bedTo(0, 1); }
 
-  function play(name, vol = 1, delay = 0, rate = 1) {
-    if (!sfxOn || !started) return;
-    const go = () => {
-      window.__sfxLog.push(name);
-      if (buffers[name] && ctx) {
-        const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = buffers[name]; s.playbackRate.value = rate;
-        g.gain.value = vol; s.connect(g); g.connect(sfxGain); s.start();
-      } else if (fallback[name]) {
-        const el = fallback[name].cloneNode(); el.volume = Math.min(1, vol * SFX_VOL); const p = el.play(); if (p) p.catch(() => {});
+  // ---------- one-shot cues (stingers, finale, gong)
+  const live = new Set();
+  function cue(name, vol, { music = false } = {}) {
+    if (music ? !musicOn : !sfxOn) return null;
+    window.__sfxLog.push(name);
+    if (ctx && buf[name]) {
+      const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = buf[name]; g.gain.value = vol;
+      s.connect(g); g.connect(cueGain); s.start(); const h = { s, g }; live.add(h); s.onended = () => live.delete(h); return h;
+    } else if (el[name]) {
+      const a = el[name].cloneNode(); a.volume = Math.min(1, vol); const p = a.play(); if (p) p.catch(() => {}); const h = { a }; live.add(h); a.onended = () => live.delete(h); return h;
+    }
+    return null;
+  }
+  function stopCues(sec = 1.2) {
+    live.forEach(h => {
+      if (h.g) { const t = ctx.currentTime; h.g.gain.cancelScheduledValues(t); h.g.gain.setValueAtTime(h.g.gain.value, t); h.g.gain.linearRampToValueAtTime(0, t + sec); try { h.s.stop(t + sec + 0.05); } catch (e) {} }
+      else if (h.a) { elFade(h.a, 0, sec); setTimeout(() => h.a.pause(), sec * 1000 + 50); }
+    }); live.clear();
+  }
+
+  const scenes = () => [...document.querySelectorAll('.scene')];
+  const finaleScene = () => scenes().filter(s => s.dataset.member).pop();
+  const lastPage = () => scenes()[scenes().length - 1];
+
+  function onScene(sc) {
+    if (sc === lastPage() && !sc.dataset.member) { mode = 'end'; stopCues(3); bedTo(0, 3); return; }
+    if (sc === finaleScene()) {                       // finale: bright section rising to the climax
+      if (mode !== 'finale') { mode = 'finale'; bedTo(0, 2.5); stopCues(1); cue('finale', FINALE_VOL, { music: true }); }
+      return;
+    }
+    if (mode !== 'bed') { mode = 'bed'; stopCues(1.5); if (musicOn) { if (ctx && !bedSrc) startBed(12); else bedTo(BED_VOL, 2.5); } }
+    if (sc.classList.contains('chapter')) {             // a member starts: short passage from the song, bed dips
+      chapterCount++;
+      if (musicOn || sfxOn) {
+        bedTo(DUCK, 0.6);
+        cue(chapterCount % 2 ? 'sting_a' : 'sting_b', CUE_VOL, { music: false });
+        setTimeout(() => { if (mode === 'bed' && musicOn) bedTo(BED_VOL, 3); }, 6500);
       }
-    };
-    delay > 0 ? later(delay * 1000, go) : go();
+    }
   }
-  const cssTime = (el, prop, d) => { const v = getComputedStyle(el).getPropertyValue(prop).trim(); return v ? parseFloat(v) * (v.endsWith('ms') ? 0.001 : 1) : d; };
-
-  // ---------- scene cues
-  const TRANS = { fade: ['whoosh', 0.35], zoom: ['whoosh_deep', 0.55], iris: ['chime', 0.45], wipe: ['brush', 0.55], ink: ['ink', 0.7], rise: ['rise', 0.5] };
-  function sceneCues(sc, tr, dir) {
-    clearLater();
-    const t = TRANS[tr] || TRANS.fade; play(t[0], t[1]);
-    if (sc.classList.contains('chapter')) { play('taiko', 0.85, 0.15); [0, 1, 2, 3, 4].forEach((k, i) => play('pluck' + k, 0.35, 0.7 + i * 0.09)); }
-    // seal stamps that land with the scene (not those waiting for a step)
-    sc.querySelectorAll('.a-stamp').forEach(el => { if (el.closest('[data-step]')) return; play('stamp', 0.7, cssTime(el, '--d', 0) + 0.45); });
-    // timeline: one rising zheng note per era
-    sc.querySelectorAll('.tl-node').forEach((el, i) => play('pluck' + Math.min(6, i), 0.45, cssTime(el, '--d', 0) + 0.15));
-    // the brush writing 土 (video, or its still replacement on Safari): three strokes
-    if (sc.querySelector('video[data-url$="brush_tu.webm"], img.a-wipe-down[alt="土"]')) [0.4, 1.5, 2.7].forEach(d => play('brush', 0.5, d + 0.05));
-    if (sc === lastScene()) fadeMusic(musicOn ? MUSIC_VOL * 1.6 : 0, 4);
-    else if (musicOn) fadeMusic(MUSIC_VOL, 2);
-  }
-  const lastScene = () => { const all = [...document.querySelectorAll('.scene')]; return all.reverse().find(s => s.dataset.member) || null; };
-  function stepCues(sc, step, dir) {
-    if (dir < 0) return;
-    const shown = [...sc.querySelectorAll('[data-step="' + step + '"]')];
-    if (sc === lastScene() && step === 2) { play('gong', 0.8); return; }
-    if (shown.some(e => e.querySelector('.a-stamp') || e.classList.contains('a-stamp'))) play('stamp', 0.7, 0.9);
-    play('pluck' + (2 + (step % 5)), 0.4);
+  function onStep(sc, step, dir) {
+    if (dir > 0 && sc === finaleScene() && step === 2) cue('gong_real', 0.9);
   }
 
   document.addEventListener('deck:start', init);
-  document.addEventListener('deck:scene', e => started && sceneCues(e.detail.scene, e.detail.transition, e.detail.dir));
-  document.addEventListener('deck:step', e => started && stepCues(e.detail.scene, e.detail.step, e.detail.dir));
+  document.addEventListener('deck:scene', e => started && onScene(e.detail.scene));
+  document.addEventListener('deck:step', e => started && onStep(e.detail.scene, e.detail.step, e.detail.dir));
 
   // ---------- controls
   function syncButtons() {
     document.querySelectorAll('[data-sound="music"]').forEach(b => { b.classList.toggle('off', !musicOn); b.setAttribute('aria-pressed', musicOn); });
     document.querySelectorAll('[data-sound="sfx"]').forEach(b => { b.classList.toggle('off', !sfxOn); b.setAttribute('aria-pressed', sfxOn); });
   }
-  function toggleMusic() { musicOn = !musicOn; store.set('music', musicOn); if (started) (musicOn ? startMusic() : stopMusic()); syncButtons(); }
-  function toggleSfx() { sfxOn = !sfxOn; store.set('sfx', sfxOn); if (sfxGain) sfxGain.gain.value = sfxOn ? SFX_VOL : 0; syncButtons(); }
+  function toggleMusic() {
+    musicOn = !musicOn; store.set('music', musicOn);
+    if (started) { if (musicOn) { if (mode === 'bed') startBed(12); } else { stopBed(); if (mode === 'finale') stopCues(1); } }
+    syncButtons();
+  }
+  function toggleSfx() { sfxOn = !sfxOn; store.set('sfx', sfxOn); syncButtons(); }
   document.querySelectorAll('[data-sound="music"]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); toggleMusic(); }));
   document.querySelectorAll('[data-sound="sfx"]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); toggleSfx(); }));
   addEventListener('keydown', e => { if (e.target.closest('input,textarea') || e.metaKey || e.ctrlKey) return; if (e.key === 'm' || e.key === 'M') toggleMusic(); if (e.key === 's' || e.key === 'S') toggleSfx(); });
-  document.addEventListener('visibilitychange', () => { if (!musicEl || !started) return; if (document.hidden) musicEl.pause(); else if (musicOn) musicEl.play().catch(() => {}); });
+  document.addEventListener('visibilitychange', () => { if (!started) return; if (ctx) { document.hidden ? ctx.suspend() : ctx.resume(); } else if (el.bed) { document.hidden ? el.bed.pause() : (musicOn && el.bed.play().catch(() => {})); } });
   syncButtons();
 })();
