@@ -7,7 +7,7 @@
   let arabH = null, finH = null;
   const ARAB_POEM = 0.16, FIN_LOW = 0.12, PIANO_VOL = 0.22;
   const BED_VOL = 0.24, DUCK = 0.08, CUE_VOL = 0.45, FINALE_VOL = 0.45, ARAB_VOL = 0.36;   // levels matched by loudness (LUFS)
-  const V = '?v=27';   // cache-busting: a new version is fetched after every update
+  const V = '?v=28';   // cache-busting: a new version is fetched after every update
   const store = { get(k, d) { try { const v = localStorage.getItem('tu-' + k); return v == null ? d : v === '1'; } catch (e) { return d; } },
                   set(k, v) { try { localStorage.setItem('tu-' + k, v ? '1' : '0'); } catch (e) {} } };
   let musicOn = store.get('music', true), sfxOn = store.get('sfx', true);
@@ -20,7 +20,7 @@
   if (httpOK && window.fetch) FILES.forEach(n => { raw[n] = fetch(A + n + '.m4a' + V).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }); });
 
   const ramp = (g, v, sec) => { if (!g) return; const t = ctx.currentTime; g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(g.gain.value, t); g.gain.linearRampToValueAtTime(v, t + sec); };
-  const elFade = (a, v, sec) => { if (!a) return; const from = a.volume, t0 = performance.now(); const tick = () => { const k = Math.min(1, (performance.now() - t0) / (sec * 1000)); a.volume = from + (v - from) * k; if (k < 1) requestAnimationFrame(tick); }; tick(); };
+  const elFade = (a, v, sec) => { if (!a) return; const tok = a._fade = {}; const from = a.volume, t0 = performance.now(); const tick = () => { if (a._fade !== tok) return; const k = Math.min(1, (performance.now() - t0) / (sec * 1000)); a.volume = Math.max(0, Math.min(1, from + (v - from) * k)); if (k < 1) requestAnimationFrame(tick); }; tick(); };
 
   function init() {
     if (started) return; started = true;
@@ -96,9 +96,14 @@
   function schedule(sc, els) {
     els.forEach(el => { const t = setTimeout(() => { if (cur === sc) cue(el.dataset.sfx, SFX_VOL[el.dataset.sfx] || 0.5); }, +(el.dataset.sfxAt || 0)); timers.push(t); });
   }
+  let musicTimer = null;
   function onScene(sc) {
     cur = sc; timers.forEach(clearTimeout); timers = [];
     schedule(sc, [...sc.querySelectorAll('[data-sfx]')].filter(el => !el.closest('[data-step]')));
+    clearTimeout(musicTimer);
+    musicTimer = setTimeout(() => { if (cur === sc) music(sc); }, 450);
+  }
+  function music(sc) {
     if (sc === lastPage() && !sc.dataset.member) { mode = 'end'; stopCues(3); bedTo(0, 3); return; }
     if (sc.classList.contains('thanks')) hTo(finH, FINALE_VOL, 2.5);      // music comes back up for 谢谢大家
     if (sc.classList.contains('finale')) {                       // finale: the Arabic track's climax and calm outro
@@ -107,7 +112,7 @@
     }
     if (sc.classList.contains('arabic')) {
       if (mode === 'arabic') { arabTo(sc.classList.contains('poem-scene') ? ARAB_POEM : ARAB_VOL, 2.5); return; }                      // member 5's Arabic part: the Arabic track replaces the bed
-      if (mode !== 'arabic') { mode = 'arabic'; bedTo(0, 3.5); stopCues(2); arabH = cue('arabic', ARAB_VOL, { music: true, loop: [8, 70], fadeIn: 4.5, offset: 3 }); }
+      if (mode !== 'arabic') { mode = 'arabic'; bedTo(0, 3.5); stopCues(2); arabH = cue('arabic', sc.classList.contains('poem-scene') ? ARAB_POEM : ARAB_VOL, { music: true, loop: [8, 70], fadeIn: 4.5, offset: 3 }); }
       return;
     }
     if (mode !== 'bed') { const was = mode; mode = 'bed'; stopCues(was === 'arabic' ? 3 : 1.5); if (musicOn) { if (bedBuf() && !bedSrc) startBed(12); else if (!bedBuf()) startBed(); else bedTo(BED_VOL, 2.5); } }

@@ -432,3 +432,8 @@ body.show-grid #stage::before { content: ''; position: absolute; inset: 0; z-ind
 .scene.is-active .ar-letters.rv { animation: rv-fade-30 2s ease .1s both; }
 @keyframes rv-fade-30 { from { opacity: 0; } to { opacity: .3; } }
 .ar-title { font-family: 'Scheherazade New', var(--arabic); font-weight: 700; font-size: 84px; line-height: 1.5; color: var(--gold); text-shadow: 0 0 40px rgba(201,162,74,.35); margin-top: 6px; }
+/* part 5 pace: quicker leaves and word cloud */
+.scene.is-active .leaf { animation: leaf-fall 4s cubic-bezier(.35,.1,.45,1) .3s forwards; }
+.scene.is-active .leaf.l2 { animation: leaf-fall 5s cubic-bezier(.35,.1,.45,1) 1.1s forwards; }
+.scene.is-active .leaf.l3 { animation: leaf-fall 5.5s cubic-bezier(.35,.1,.45,1) 1.9s forwards; }
+.scene.is-active .cloud span { animation: fly-in .9s cubic-bezier(.2,.8,.2,1) var(--d) both, drift 7s ease-in-out calc(var(--d) + .9s) infinite alternate; }
