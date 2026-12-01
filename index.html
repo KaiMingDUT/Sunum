@@ -7,7 +7,7 @@
 <link rel="artifact-thumbnail" href="assets/img/thumb.jpg">
 <meta property="og:image" content="assets/img/thumb.jpg">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
-<link rel="stylesheet" href="css/style.css?v=15">
+<link rel="stylesheet" href="css/style.css?v=16">
 </head>
 <body>
 <!-- ✏️ 在这里填写组号、姓名和学号（只改这里，整个演示会自动更新） -->
@@ -453,7 +453,7 @@ window.TU_GROUP = {
 </section>
 
 <!-- 21 · CHAPTER 伍 — 土 rises out of the earth -->
-<section class="scene chapter m5intro" data-chapter="今" data-member="5" data-transition="ink">
+<section class="scene chapter m5intro" data-chapter="今" data-member="5" data-music="piano" data-transition="ink">
   <div class="bg kb-in"><img src="assets/img/fx/loess1_brightness3sepia4.jpg" data-mimg="assets/img/m/fx_loess1_brightness3sepia4.jpg" alt=""></div>
   <div class="shade dark"></div>
   <div class="layer">
@@ -474,7 +474,7 @@ window.TU_GROUP = {
 </section>
 
 <!-- 16 · 故土 -->
-<section class="scene" data-chapter="今" data-member="5" data-transition="fade">
+<section class="scene" data-chapter="今" data-member="5" data-music="piano" data-transition="fade">
   <div class="bg kb-in"><img src="assets/img/m5/guxiang.jpg" alt=""></div>
   <div class="shade" style="background:radial-gradient(ellipse at center,rgba(12,8,4,.55) 0%,rgba(12,8,4,.88) 75%)"></div>
   <div class="layer center">
@@ -486,12 +486,12 @@ window.TU_GROUP = {
       <div class="body rv" style="--d:1s;margin-top:10px">自己的家乡 · 里面就有 “<span class="gold">土</span>” 字</div>
     </div>
   </div>
-  <div class="credit" data-credit-guxiang>背景：黄土高原 · Wikimedia Commons (CC BY-SA 3.0)</div>
+  <div class="credit" data-credit-guxiang>图片：本组提供</div>
   <template class="note"><b>第5位 · 约20秒</b> 先问：“土地对今天的中国人来说，还重要吗？” → 按 → “当然重要。汉语里有一个词叫‘故土’……”</template>
 </section>
 
 <!-- 20 · 落叶归根 — a ginkgo leaf falls to the ground -->
-<section class="scene" data-chapter="今" data-member="5" data-transition="fade">
+<section class="scene leaf-scene" data-chapter="今" data-member="5" data-music="piano" data-transition="fade">
   <div class="bg kb-up"><img src="assets/img/fx/loess2_brightness25blur4px.jpg" alt=""></div>
   <div class="shade dark"></div>
   <div class="ground"></div>
@@ -562,25 +562,25 @@ window.TU_GROUP = {
       <figure class="rv a-pop" style="--d:2s"><div class="ph"><img src="assets/img/m5/field.jpg" alt="田地"></div><figcaption>我们却常常忘记它的重要</figcaption></figure>
     </div>
   </div>
-  <div class="credit" data-credit-trio>图片：中国黄土地貌、黄土高原 · Wikimedia Commons (CC BY-SA 3.0)</div>
+  <div class="credit" data-credit-trio>图片：本组提供</div>
   <template class="note"><b>第5位 · 约20秒</b> “这首诗告诉我们，土是生命的开始……”</template>
 </section>
 
 <!-- 27 · FINALE — a hand holding earth: the real end of the presentation -->
 <section class="scene finale" data-chapter="今" data-member="5" data-transition="fade">
-  <div class="bg kb-in" style="--kb:24s"><img src="assets/img/m5/hand_soil.jpg" alt=""></div>
-  <div class="shade" style="background:radial-gradient(ellipse at 50% 40%,rgba(10,7,4,.35) 0%,rgba(10,7,4,.85) 70%)"></div>
-  <div class="layer center">
-    <video src="assets/video/brush_tu.webm" muted playsinline preload="none" style="width:420px;height:420px;margin-top:-60px;margin-bottom:-20px"></video>
-    <div class="h-m rv" style="--d:2.4s;--t:2s">它是生命的开始，也是文明的基础。</div>
-    <div class="chain-col h-s" style="margin-top:56px">
+  <div class="bg"><div class="kb-in" style="position:absolute;top:0;bottom:0;left:26%;right:-8%;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%)"><img src="assets/img/m5/hand_soil.jpg" alt="" style="width:100%;height:100%;object-fit:cover"></div></div>
+  <div class="shade" style="background:linear-gradient(90deg,rgba(10,7,4,.97) 0%,rgba(10,7,4,.9) 34%,rgba(10,7,4,.25) 62%,rgba(10,7,4,.1) 100%)"></div>
+  <div class="layer">
+    <video class="abs" src="assets/video/brush_tu.webm" muted playsinline preload="none" style="left:150px;top:90px;width:360px;height:360px"></video>
+    <div class="abs h-m rv" style="left:170px;top:450px;--d:2.4s;--t:2s;width:900px;line-height:1.45">它是生命的开始，<br>也是文明的基础。</div>
+    <div class="abs chain-col h-s" style="left:170px;top:680px;align-items:flex-start;gap:12px">
       <span class="rv" data-step="1" style="--d:1.4s">没有土地，就没有粮食；</span>
       <span class="rv" data-step="1" style="--d:3s">没有粮食，就没有生命；</span>
       <span class="rv gold" data-step="1" style="--d:4.6s">没有生命，哪来的文明？</span>
     </div>
-    <div class="pinyin rv" data-step="2" style="margin-top:60px;font-size:34px">谢谢大家 · Xièxie dàjiā</div>
+    <div class="abs pinyin rv" data-step="2" style="right:120px;bottom:110px;font-size:40px">谢谢大家 · Xièxie dàjiā</div>
   </div>
-  <div class="credit" data-credit-hand>背景：黄土高原 · Wikimedia Commons (CC BY-SA 3.0)</div>
+  <div class="credit" data-credit-hand>图片：本组提供</div>
   <template class="note"><b>第5位</b> 举起土杯：“最后，请大家看看我手里的这杯土……” → 按（音乐慢慢变小）→ “没有土地，就没有粮食……哪来的文明？” → 停两秒 → 按 → “谢谢大家！”</template>
 </section>
 
@@ -619,6 +619,7 @@ window.TU_GROUP = {
 <div>甲骨文、金文、小篆字形，隶书《西峡颂》、楷书《多宝塔碑》插图及部分文物照片：韩鉴堂《汉字文化》</div>
 <div>希巴姆古城（也门） — <span class="muted">Shibam Wadi Hadhramaut Yemen.jpg</span>, Jialiang Gao · CC BY-SA 3.0</div>
 <div>瓦西提《玛卡梅》插图（1237年） — <span class="muted">Maqamat hariri.jpg · Al-Wasiti-Discussion near a village.jpg</span> · Public domain</div>
+<div>音乐 “Memories” — Apilonius · CC BY 4.0 (opengameart.org) · 落叶声 — qubodup · CC0</div>
 <div>金色尘土、书写“土”动画：本组制作</div><!--/CREDITS-->
       </div>
       <div>
@@ -668,8 +669,8 @@ window.TU_GROUP = {
 </div>
 <div id="notes"></div>
 <div id="rotate">↻ 横屏观看效果最好 · أدِر الجوال أفقيًا</div>
-<script src="js/deck.js?v=15"></script>
-<script src="js/sound.js?v=15"></script>
-<script src="js/fx5.js?v=15"></script>
+<script src="js/deck.js?v=16"></script>
+<script src="js/sound.js?v=16"></script>
+<script src="js/fx5.js?v=16"></script>
 </body>
 </html>

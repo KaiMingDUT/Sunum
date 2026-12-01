@@ -5,16 +5,16 @@
 (() => {
   const A = 'assets/audio/';
   let arabH = null, finH = null;
-  const ARAB_POEM = 0.16, FIN_LOW = 0.12;
+  const ARAB_POEM = 0.16, FIN_LOW = 0.12, PIANO_VOL = 0.22;
   const BED_VOL = 0.24, DUCK = 0.08, CUE_VOL = 0.45, FINALE_VOL = 0.45, ARAB_VOL = 0.36;   // levels matched by loudness (LUFS)
-  const V = '?v=15';   // cache-busting: a new version is fetched after every update
+  const V = '?v=16';   // cache-busting: a new version is fetched after every update
   const store = { get(k, d) { try { const v = localStorage.getItem('tu-' + k); return v == null ? d : v === '1'; } catch (e) { return d; } },
                   set(k, v) { try { localStorage.setItem('tu-' + k, v ? '1' : '0'); } catch (e) {} } };
   let musicOn = store.get('music', true), sfxOn = store.get('sfx', true);
   const httpOK = /^https?:$/.test(location.protocol);   // file:// cannot fetch/decode → plain <audio> fallback
   let ctx = null, master, bedGain, cueGain, started = false, bedSrc = null, mode = 'bed', chapterCount = 0;
   const buf = {}, raw = {}, el = {};
-  const FILES = ['bed', 'sting_a', 'sting_b', 'gong_real', 'arabic', 'arabic_finale'];
+  const FILES = ['bed', 'sting_a', 'sting_b', 'gong_real', 'arabic', 'arabic_finale', 'piano', 'leaf', 'soil'];
   window.__sfxLog = [];
   window.__snd = () => ({ ctx: ctx && ctx.state, bedPlaying: !!bedSrc, bedVol: bedGain ? +bedGain.gain.value.toFixed(2) : (el.bed ? el.bed.volume : 0), mode, decoded: Object.keys(buf) });
   if (httpOK && window.fetch) FILES.forEach(n => { raw[n] = fetch(A + n + '.m4a' + V).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }); });
@@ -86,10 +86,18 @@
   const scenes = () => [...document.querySelectorAll('.scene')];
   const lastPage = () => scenes()[scenes().length - 1];
   
+  let cur = null;
   function onScene(sc) {
+    cur = sc;
     if (sc === lastPage() && !sc.dataset.member) { mode = 'end'; stopCues(3); bedTo(0, 3); return; }
     if (sc.classList.contains('finale')) {                       // finale: the Arabic track's climax and calm outro
       if (mode !== 'finale') { const fromArabic = mode === 'arabic'; mode = 'finale'; bedTo(0, 2.5); stopCues(fromArabic ? 3.5 : 1); finH = cue('arabic_finale', FINALE_VOL, { music: true, fadeIn: fromArabic ? 2.5 : 1 }); }
+      return;
+    }
+    if (sc.dataset.music === 'piano') {                 // member 5's Chinese part: piano and strings
+      if (mode !== 'piano') { const was = mode; mode = 'piano'; bedTo(0, 2.5); stopCues(was === 'arabic' ? 2.5 : 1.5); cue('piano', PIANO_VOL, { music: true, loop: [4, 118], fadeIn: 3.5 }); }
+      if (sc.classList.contains('m5intro')) setTimeout(() => { if (cur === sc) cue('soil', 0.55); }, 450);       // earth crumbling as 土 forms
+      if (sc.classList.contains('leaf-scene')) setTimeout(() => { if (cur === sc) cue('leaf', 0.6); }, 6900);    // the leaf touches the ground
       return;
     }
     if (sc.classList.contains('arabic')) {
