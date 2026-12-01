@@ -337,3 +337,8 @@ body.show-grid #stage::before { content: ''; position: absolute; inset: 0; z-ind
 .poem > div { text-align: center; white-space: nowrap; }
 .chain { display: flex; align-items: center; gap: 30px; }
 .chain i { font-style: normal; color: var(--gold); opacity: .8; }
+.poem { font-family: 'Aref Ruqaa', var(--arabic); font-weight: 700; font-size: 74px; column-gap: 90px; line-height: 1.75; row-gap: 26px;
+  border-top: 2px solid rgba(201,162,74,.45); border-bottom: 2px solid rgba(201,162,74,.45); padding: 26px 0; }
+.ms { position: absolute; margin: 0; padding: 14px 14px 10px; background: #e9dcc0; box-shadow: 0 30px 60px rgba(0,0,0,.6); }
+.ms img { display: block; height: 470px; width: auto; }
+.ms figcaption { font-size: 22px; color: #5a4632; text-align: center; padding-top: 8px; letter-spacing: .08em; }

@@ -5,7 +5,7 @@
 (() => {
   const A = 'assets/audio/';
   const BED_VOL = 0.24, DUCK = 0.08, CUE_VOL = 0.7, FINALE_VOL = 0.55, ARAB_VOL = 0.42;
-  const V = '?v=11';   // cache-busting: a new version is fetched after every update
+  const V = '?v=12';   // cache-busting: a new version is fetched after every update
   const store = { get(k, d) { try { const v = localStorage.getItem('tu-' + k); return v == null ? d : v === '1'; } catch (e) { return d; } },
                   set(k, v) { try { localStorage.setItem('tu-' + k, v ? '1' : '0'); } catch (e) {} } };
   let musicOn = store.get('music', true), sfxOn = store.get('sfx', true);
@@ -78,19 +78,18 @@
   const scenes = () => [...document.querySelectorAll('.scene')];
   const finaleScene = () => scenes().filter(s => s.dataset.member).pop();
   const lastPage = () => scenes()[scenes().length - 1];
-  const arabicScene = () => document.querySelector('.scene.arabic');
-
+  
   function onScene(sc) {
     if (sc === lastPage() && !sc.dataset.member) { mode = 'end'; stopCues(3); bedTo(0, 3); return; }
     if (sc === finaleScene()) {                       // finale: bright section rising to the climax
-      if (mode !== 'finale') { mode = 'finale'; bedTo(0, 2.5); stopCues(1); cue('finale', FINALE_VOL, { music: true }); }
+      if (mode !== 'finale') { const fromArabic = mode === 'arabic'; mode = 'finale'; bedTo(0, 2.5); stopCues(fromArabic ? 3.5 : 1); cue('finale', FINALE_VOL, { music: true, fadeIn: fromArabic ? 3 : 0 }); }
       return;
     }
-    if (sc === arabicScene()) {                      // member 5's Arabic part: the Arabic track replaces the bed
-      if (mode !== 'arabic') { mode = 'arabic'; bedTo(0, 2); stopCues(1); cue('arabic', ARAB_VOL, { music: true, loop: [8, 70], fadeIn: 2.5, offset: 3 }); }
+    if (sc.classList.contains('arabic')) {                      // member 5's Arabic part: the Arabic track replaces the bed
+      if (mode !== 'arabic') { mode = 'arabic'; bedTo(0, 3.5); stopCues(2); cue('arabic', ARAB_VOL, { music: true, loop: [8, 70], fadeIn: 4.5, offset: 3 }); }
       return;
     }
-    if (mode !== 'bed') { mode = 'bed'; stopCues(1.5); if (musicOn) { if (ctx && !bedSrc) startBed(12); else bedTo(BED_VOL, 2.5); } }
+    if (mode !== 'bed') { const was = mode; mode = 'bed'; stopCues(was === 'arabic' ? 3 : 1.5); if (musicOn) { if (ctx && !bedSrc) startBed(12); else bedTo(BED_VOL, 2.5); } }
     if (sc.classList.contains('chapter')) {             // a member starts: short passage from the song, bed dips
       chapterCount++;
       if (musicOn || sfxOn) {

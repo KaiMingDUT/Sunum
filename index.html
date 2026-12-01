@@ -7,7 +7,7 @@
 <link rel="artifact-thumbnail" href="assets/img/thumb.jpg">
 <meta property="og:image" content="assets/img/thumb.jpg">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
-<link rel="stylesheet" href="css/style.css?v=11">
+<link rel="stylesheet" href="css/style.css?v=12">
 </head>
 <body>
 <!-- ✏️ 在这里填写组号、姓名和学号（只改这里，整个演示会自动更新） -->
@@ -504,23 +504,39 @@ window.TU_GROUP = {
   <template class="note"><b>第5位 · 约15秒</b> “每年春节，很多人从很远的地方回到故土……” → 按 → “中国人说：‘落叶归根’。”</template>
 </section>
 
+<!-- 22 · 我们的阿拉伯文化 — bridge into the Arabic part (Arabic music starts here) -->
+<section class="scene arabic" data-chapter="今" data-member="5" data-transition="ink">
+  <div class="bg kb-in"><img src="assets/img/shibam.jpg" data-mimg="assets/img/m/shibam.jpg" alt="希巴姆古城"></div>
+  <div class="shade" style="background:linear-gradient(90deg,rgba(12,8,4,.92) 0%,rgba(12,8,4,.7) 42%,rgba(12,8,4,.15) 75%)"></div>
+  <div class="layer">
+    <div class="abs kicker rv" style="left:140px;top:250px;--d:.6s">我们的文化 · 阿拉伯</div>
+    <div class="abs h-m rv" style="left:140px;top:305px;--d:1s;width:900px">在阿拉伯文化里，<br>土也<span class="gold">非常重要</span>。</div>
+    <div class="abs ar rv glow" style="left:140px;top:490px;--d:1.6s;font-family:'Aref Ruqaa',var(--arabic);font-weight:700;font-size:150px;color:var(--gold)">التُّراب</div>
+    <div class="abs small rv" style="left:140px;top:770px;--d:2.2s;width:760px;line-height:1.7">希巴姆古城（也门）：五百年前，阿拉伯人用泥土盖起了“沙漠里的高楼”。</div>
+    <figure class="ms rv a-pop" style="right:520px;top:170px;--d:2.6s;transform:rotate(-3deg)"><img src="assets/img/maqamat.jpg" alt=""><figcaption>巴格达的图书馆 · 1237年</figcaption></figure>
+    <figure class="ms rv a-pop" style="right:150px;top:330px;--d:3.2s;transform:rotate(2.5deg)"><img src="assets/img/village.jpg" alt=""><figcaption>阿拉伯村庄 · 1237年</figcaption></figure>
+  </div>
+  <div class="credit">希巴姆古城：Jialiang Gao (CC BY-SA 3.0) · 插图：瓦西提《玛卡梅》，1237年，法国国家图书馆 (公有领域) · Wikimedia Commons</div>
+  <template class="note"><b>第5位 · 约15秒</b> 音乐慢慢换成阿拉伯音乐。说：“在我们阿拉伯文化里，土也非常重要……” 说完按 → 进入诗。</template>
+</section>
+
 <!-- 23 · 阿拉伯文化中的土地 — poem (Arabic music plays here) -->
 <section class="scene arabic" data-chapter="今" data-member="5" data-transition="iris">
   <div class="bg"><video data-src="assets/video/dust.mp4" data-m="assets/video/dust_720.mp4" poster="assets/img/poster/dust.jpg" muted loop playsinline></video></div>
   <div class="shade darker"></div>
   <div class="layer center">
-    <div class="kicker rv">阿拉伯文化中的土地</div>
+    <div class="kicker rv">关于土 · 阿拉伯语的诗句</div>
     <div class="poem ar">
       <div class="rv" style="--d:.6s">يَا تُرْبُ، يَا أَصْلَ الحَيَاةِ وَمَنْبَعَهَا</div><div class="rv" style="--d:1.4s">مِنْكَ الإِنْسَانُ نَشَأَ، وَمِنْكَ الزَّرْعُ أَثْمَرَا</div>
-      <div class="rv" style="--d:2.2s">نَمْشِي عَلَيْكَ وَنَغْفُلُ عَنْ أَفْضَالِكَ</div><div class="rv" style="--d:3.0s">وَلَوْلَاكَ مَا عَاشَ الإِنْسَانُ أَوْ زَرَعَا</div>
+      <div class="rv" data-step="1">نَمْشِي عَلَيْكَ وَنَغْفُلُ عَنْ أَفْضَالِكَ</div><div class="rv" data-step="1" style="--d:.8s">وَلَوْلَاكَ مَا عَاشَ الإِنْسَانُ أَوْ زَرَعَا</div>
     </div>
-    <div data-step="1" style="margin-top:70px;display:flex;align-items:center;gap:46px" class="h-s">
+    <div data-step="2" style="margin-top:70px;display:flex;align-items:center;gap:46px" class="h-s">
       <span class="rv">土是生命的开始</span><span class="rv gold" style="--d:.4s">·</span>
       <span class="rv" style="--d:.6s">粮食依靠土地生长</span><span class="rv gold" style="--d:1s">·</span>
       <span class="rv" style="--d:1.2s">我们常常忘记它的重要</span>
     </div>
   </div>
-  <template class="note"><b>第5位 · 约40秒</b> 阿拉伯音乐会自己慢慢出来。说完介绍后，用阿拉伯语慢慢读诗 → 按 → 用中文讲意思。</template>
+  <template class="note"><b>第5位 · 约40秒</b> 读第一句 → 按 → 第二句出来，读第二句 → 按 → 用中文讲意思。</template>
 </section>
 
 <!-- 27 · FINALE — the cup of soil -->
@@ -575,6 +591,8 @@ window.TU_GROUP = {
 <div>秦代竹简 — <span class="muted">Qin Bamboo Slips (10160678273).jpg</span> · CC0</div>
 <div>商代刻辞肩胛骨拓片 — <span class="muted">Shang dynasty inscribed scapula Ink rubbing.jpg</span> · Public domain</div>
 <div>甲骨文、金文、小篆字形，隶书《西峡颂》、楷书《多宝塔碑》插图及部分文物照片：韩鉴堂《汉字文化》</div>
+<div>希巴姆古城（也门） — <span class="muted">Shibam Wadi Hadhramaut Yemen.jpg</span>, Jialiang Gao · CC BY-SA 3.0</div>
+<div>瓦西提《玛卡梅》插图（1237年） — <span class="muted">Maqamat hariri.jpg · Al-Wasiti-Discussion near a village.jpg</span> · Public domain</div>
 <div>金色尘土、书写“土”动画：本组制作</div><!--/CREDITS-->
       </div>
       <div>
@@ -624,7 +642,7 @@ window.TU_GROUP = {
 </div>
 <div id="notes"></div>
 <div id="rotate">↻ 横屏观看效果最好 · أدِر الجوال أفقيًا</div>
-<script src="js/deck.js?v=11"></script>
-<script src="js/sound.js?v=11"></script>
+<script src="js/deck.js?v=12"></script>
+<script src="js/sound.js?v=12"></script>
 </body>
 </html>
