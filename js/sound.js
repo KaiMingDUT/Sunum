@@ -4,8 +4,10 @@
    Listens to deck events (deck:start, deck:scene, deck:step). M = music on/off, S = cues on/off. */
 (() => {
   const A = 'assets/audio/';
+  let arabH = null, finH = null;
+  const ARAB_POEM = 0.16, FIN_LOW = 0.12;
   const BED_VOL = 0.24, DUCK = 0.08, CUE_VOL = 0.45, FINALE_VOL = 0.45, ARAB_VOL = 0.36;   // levels matched by loudness (LUFS)
-  const V = '?v=14';   // cache-busting: a new version is fetched after every update
+  const V = '?v=15';   // cache-busting: a new version is fetched after every update
   const store = { get(k, d) { try { const v = localStorage.getItem('tu-' + k); return v == null ? d : v === '1'; } catch (e) { return d; } },
                   set(k, v) { try { localStorage.setItem('tu-' + k, v ? '1' : '0'); } catch (e) {} } };
   let musicOn = store.get('music', true), sfxOn = store.get('sfx', true);
@@ -68,6 +70,12 @@
     }
     return null;
   }
+  function hTo(h, v, sec) {
+    if (!h) return;
+    if (h.g) { const t = ctx.currentTime; h.g.gain.cancelScheduledValues(t); h.g.gain.setValueAtTime(h.g.gain.value, t); h.g.gain.linearRampToValueAtTime(v, t + sec); }
+    else if (h.a) elFade(h.a, v, sec);
+  }
+  const arabTo = (v, sec) => hTo(arabH, v, sec);
   function stopCues(sec = 1.2) {
     live.forEach(h => {
       if (h.g) { const t = ctx.currentTime; h.g.gain.cancelScheduledValues(t); h.g.gain.setValueAtTime(h.g.gain.value, t); h.g.gain.linearRampToValueAtTime(0, t + sec); try { h.s.stop(t + sec + 0.05); } catch (e) {} }
@@ -81,11 +89,12 @@
   function onScene(sc) {
     if (sc === lastPage() && !sc.dataset.member) { mode = 'end'; stopCues(3); bedTo(0, 3); return; }
     if (sc.classList.contains('finale')) {                       // finale: the Arabic track's climax and calm outro
-      if (mode !== 'finale') { const fromArabic = mode === 'arabic'; mode = 'finale'; bedTo(0, 2.5); stopCues(fromArabic ? 3.5 : 1); cue('arabic_finale', FINALE_VOL, { music: true, fadeIn: fromArabic ? 2.5 : 1 }); }
+      if (mode !== 'finale') { const fromArabic = mode === 'arabic'; mode = 'finale'; bedTo(0, 2.5); stopCues(fromArabic ? 3.5 : 1); finH = cue('arabic_finale', FINALE_VOL, { music: true, fadeIn: fromArabic ? 2.5 : 1 }); }
       return;
     }
-    if (sc.classList.contains('arabic')) {                      // member 5's Arabic part: the Arabic track replaces the bed
-      if (mode !== 'arabic') { mode = 'arabic'; bedTo(0, 3.5); stopCues(2); cue('arabic', ARAB_VOL, { music: true, loop: [8, 70], fadeIn: 4.5, offset: 3 }); }
+    if (sc.classList.contains('arabic')) {
+      if (mode === 'arabic') { arabTo(sc.classList.contains('poem-scene') ? ARAB_POEM : ARAB_VOL, 2.5); return; }                      // member 5's Arabic part: the Arabic track replaces the bed
+      if (mode !== 'arabic') { mode = 'arabic'; bedTo(0, 3.5); stopCues(2); arabH = cue('arabic', ARAB_VOL, { music: true, loop: [8, 70], fadeIn: 4.5, offset: 3 }); }
       return;
     }
     if (mode !== 'bed') { const was = mode; mode = 'bed'; stopCues(was === 'arabic' ? 3 : 1.5); if (musicOn) { if (ctx && !bedSrc) startBed(12); else bedTo(BED_VOL, 2.5); } }
@@ -99,7 +108,10 @@
     }
   }
   function onStep(sc, step, dir) {
-    if (dir > 0 && sc.classList.contains('thanks') && step === 1) cue('gong_real', 0.8);
+    if (!sc.classList.contains('finale')) return;
+    if (step === 1) hTo(finH, FIN_LOW, dir > 0 ? 2.5 : 1.5);             // music sinks before the closing question
+    if (step === 2) { hTo(finH, FINALE_VOL, 3); if (dir > 0) cue('gong_real', 0.5); }   // and returns, soft, for 谢谢大家
+    if (step === 0) hTo(finH, FINALE_VOL, 1.5);
   }
 
   document.addEventListener('deck:start', init);

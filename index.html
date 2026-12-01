@@ -7,7 +7,7 @@
 <link rel="artifact-thumbnail" href="assets/img/thumb.jpg">
 <meta property="og:image" content="assets/img/thumb.jpg">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
-<link rel="stylesheet" href="css/style.css?v=14">
+<link rel="stylesheet" href="css/style.css?v=15">
 </head>
 <body>
 <!-- ✏️ 在这里填写组号、姓名和学号（只改这里，整个演示会自动更新） -->
@@ -452,56 +452,68 @@ window.TU_GROUP = {
   <template class="note"><b>第4位 · 约20秒</b> 讲女娲的故事，说明“这是一个神话传说”。结尾：“在中国人心里，人和土的关系非常近。那今天呢？请____告诉大家。” → 递土杯。</template>
 </section>
 
-<!-- 21 · CHAPTER 伍 (Yellow River video) -->
-<section class="scene chapter" data-chapter="今" data-member="5" data-transition="ink">
-  <div class="bg"><video data-src="assets/video/v_weiriver.mp4" data-m="assets/video/v_weiriver_720.mp4" poster="assets/img/poster/v_weiriver.jpg" muted loop playsinline preload="none" data-start="0"></video></div>
+<!-- 21 · CHAPTER 伍 — 土 rises out of the earth -->
+<section class="scene chapter m5intro" data-chapter="今" data-member="5" data-transition="ink">
+  <div class="bg kb-in"><img src="assets/img/fx/loess1_brightness3sepia4.jpg" data-mimg="assets/img/m/fx_loess1_brightness3sepia4.jpg" alt=""></div>
   <div class="shade dark"></div>
-  <div class="layer" style="display:flex;align-items:center;padding-left:200px;gap:120px">
-    <div class="num rv a-scale" style="--t:1.6s">伍</div>
-    <div>
-      <img class="rv a-stamp" src="assets/img/seal_5.png" style="width:130px;--d:.5s" alt="">
-      <div class="title rv" style="--d:.8s;margin-top:30px">今天的“土”</div>
-      <div class="line" style="margin:34px 0"></div>
-      <div class="who rv" style="--d:1.3s">第伍位 · <b data-name="5">____</b> · 学号 <b data-id="5">________</b></div>
-      <div class="who rv" style="--d:1.5s;margin-top:14px">联系当代 · 总结</div>
+  <div class="layer">
+    <div class="dustform-wrap" style="left:170px;top:170px;width:720px;height:720px">
+      <canvas class="dustform" width="720" height="720" data-src="assets/img/tu_gold.png" data-delay="500"></canvas>
+      <img class="dustform-final" src="assets/img/tu_gold.png" alt="土">
     </div>
-  </div>
-  <div class="credit">视频：陕西咸阳（秦都）渭河 —— 黄河最大的支流 · Wikimedia Commons (CC BY-SA 4.0)</div>
-  <template class="note"><b>第5位</b> “各位老师、各位同学，大家好！如果还有同学不认识我，我叫凯明。很高兴今天能和大家分享。”</template>
-</section>
-
-<!-- 16 · 故土 -->
-<section class="scene" data-chapter="今" data-member="5" data-transition="rise">
-  <div class="bg kb-in"><img src="assets/img/fx/loess1_brightness22.jpg" data-mimg="assets/img/m/fx_loess1_brightness22.jpg" alt=""></div>
-  <div class="shade dark"></div>
-  <div class="layer center">
-    <div class="kicker rv">联系当代</div>
-    <div class="h-m rv" style="--d:.3s;margin-top:30px">土地对今天的中国人来说，还重要吗？</div>
-    <div data-step="1" style="margin-top:70px">
-      <div class="h-xl rv a-scale" style="font-size:220px;letter-spacing:.12em">故<span class="gold glow">土</span></div>
-      <div class="pinyin rv" style="--d:.4s">gù tǔ</div>
-      <div class="body rv" style="--d:.7s;margin-top:10px">自己的家乡 · 里面就有 “<span class="gold">土</span>” 字</div>
+    <div class="abs" style="left:1010px;top:300px">
+      <img class="rv a-stamp" src="assets/img/seal_5.png" style="width:120px;--d:3.6s" alt="">
+      <div class="title rv" style="--d:4s;margin-top:30px">今天的“土”</div>
+      <div class="line" style="margin:34px 0"></div>
+      <div class="who rv" style="--d:4.4s">第伍位 · <b data-name="5">____</b> · 学号 <b data-id="5">________</b></div>
+      <div class="who rv" style="--d:4.6s;margin-top:14px">联系当代 · 总结</div>
     </div>
   </div>
   <div class="credit">背景：黄土高原 · Wikimedia Commons (CC BY-SA 3.0)</div>
-  <template class="note"><b>第5位 · 约20秒</b> 先问：“土地对今天的中国人来说，还重要吗？” → 按 → “当然重要。汉语里有一个词叫‘故土’……”<br><span class="kw">故土</span><span class="kw">家乡</span></template>
+  <template class="note"><b>第5位</b> “土”字会从泥土里慢慢长出来。等它出来，再开始说：“各位老师、各位同学，大家好！……我叫凯明……”</template>
 </section>
 
-<!-- 20 · 春节 · 落叶归根 -->
+<!-- 16 · 故土 -->
 <section class="scene" data-chapter="今" data-member="5" data-transition="fade">
-  <div class="bg kb-up"><img src="assets/img/loess2.jpg" alt=""></div>
-  <div class="shade dark"></div>
+  <div class="bg kb-in"><img src="assets/img/m5/guxiang.jpg" alt=""></div>
+  <div class="shade" style="background:radial-gradient(ellipse at center,rgba(12,8,4,.55) 0%,rgba(12,8,4,.88) 75%)"></div>
   <div class="layer center">
+    <div class="kicker rv">联系当代</div>
+    <div class="h-m rv" style="--d:.4s;margin-top:30px">土地对今天的中国人来说，还重要吗？</div>
+    <div data-step="1" style="margin-top:70px">
+      <div class="h-xl rv a-scale" style="font-size:220px;letter-spacing:.12em;--t:1.8s">故<span class="gold glow">土</span></div>
+      <div class="pinyin rv" style="--d:.6s">gù tǔ</div>
+      <div class="body rv" style="--d:1s;margin-top:10px">自己的家乡 · 里面就有 “<span class="gold">土</span>” 字</div>
+    </div>
+  </div>
+  <div class="credit" data-credit-guxiang>背景：黄土高原 · Wikimedia Commons (CC BY-SA 3.0)</div>
+  <template class="note"><b>第5位 · 约20秒</b> 先问：“土地对今天的中国人来说，还重要吗？” → 按 → “当然重要。汉语里有一个词叫‘故土’……”</template>
+</section>
+
+<!-- 20 · 落叶归根 — a ginkgo leaf falls to the ground -->
+<section class="scene" data-chapter="今" data-member="5" data-transition="fade">
+  <div class="bg kb-up"><img src="assets/img/fx/loess2_brightness25blur4px.jpg" alt=""></div>
+  <div class="shade dark"></div>
+  <div class="ground"></div>
+  <svg class="leaf" viewBox="0 0 200 230" aria-hidden="true">
+    <defs><linearGradient id="gk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0c96a"/><stop offset=".7" stop-color="#d9a441"/><stop offset="1" stop-color="#b07d2b"/></linearGradient></defs>
+    <path d="M100 228 C 99 196, 97 166, 100 132" stroke="#8e6a2c" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M100 134 C 58 132, 12 100, 6 50 C 28 22, 70 8, 95 16 C 97 34, 98 48, 100 62 C 102 48, 103 34, 105 16 C 130 8, 172 22, 194 50 C 188 100, 142 132, 100 134 Z" fill="url(#gk)"/>
+    <g stroke="#b88a35" stroke-width="1.2" opacity=".55" fill="none">
+      <path d="M100 132 L40 46"/><path d="M100 132 L62 30"/><path d="M100 132 L84 22"/><path d="M100 132 L116 22"/><path d="M100 132 L138 30"/><path d="M100 132 L160 46"/><path d="M100 132 L24 70"/><path d="M100 132 L176 70"/>
+    </g>
+  </svg>
+  <div class="layer center" style="justify-content:flex-start;padding-top:250px">
     <div class="kicker rv">每年春节</div>
-    <div class="h-s rv" style="--d:.3s;margin-top:30px;font-weight:400">很多人从很远的地方回到故土，和家人一起过年。</div>
-    <div data-step="1" style="margin-top:80px">
-      <div class="h-xl rv gold glow">落叶归根</div>
-      <div class="pinyin rv" style="--d:.3s">luò yè guī gēn</div>
-      <div class="body rv" style="--d:.6s">树叶落下，回到树根 —— 人总要回到自己的故土</div>
+    <div class="h-s rv" style="--d:.4s;margin-top:30px;font-weight:400">很多人从很远的地方回到故土，和家人一起过年。</div>
+    <div data-step="1" style="margin-top:110px">
+      <div class="h-xl rv gold glow" style="--t:2.2s">落叶归根</div>
+      <div class="pinyin rv" style="--d:.8s">luò yè guī gēn</div>
+      <div class="body rv" style="--d:1.3s">树叶落下，回到树根 —— 人总要回到自己的故土</div>
     </div>
   </div>
   <div class="credit">背景：中国黄土地貌 · Wikimedia Commons (CC BY-SA 3.0)</div>
-  <template class="note"><b>第5位 · 约15秒</b> “每年春节，很多人从很远的地方回到故土……” → 按 → “中国人说：‘落叶归根’。”</template>
+  <template class="note"><b>第5位 · 约15秒</b> 一片银杏叶慢慢落到地上。“每年春节……” → 按 → “中国人说：‘落叶归根’。”</template>
 </section>
 
 <!-- 22 · 我们的阿拉伯文化 — bridge into the Arabic part (Arabic music starts here) -->
@@ -514,75 +526,62 @@ window.TU_GROUP = {
     <div class="abs center" style="left:960px;width:860px;top:250px;height:560px">
       <div style="display:flex;align-items:center;justify-content:center;gap:70px">
         <img class="rv a-scale" src="assets/img/tu_gold.png" alt="土" style="height:300px;--d:1.8s;filter:drop-shadow(0 0 30px rgba(201,162,74,.35))">
-        <span class="rv gold" style="font-size:90px;--d:2.4s;opacity:.8">=</span>
-        <span class="ar rv a-scale glow" style="--d:2.8s;font-family:'Aref Ruqaa',var(--arabic);font-weight:700;font-size:170px;color:var(--gold)">تُراب</span>
+        <span class="rv gold" style="font-size:110px;--d:2.4s;opacity:.8;font-family:var(--latin)">=</span>
+        <span class="ar rv a-scale glow" style="--d:2.8s;font-family:'Scheherazade New',var(--arabic);font-weight:700;font-size:190px;color:var(--gold)">تُراب</span>
       </div>
       <div class="h-s rv" style="--d:3.6s;margin-top:40px;font-weight:400">两个文化，同一把土</div>
     </div>
   </div>
-  <div class="credit">背景：也门希巴姆古城 · Jialiang Gao · Wikimedia Commons (CC BY-SA 3.0)</div>
-  <template class="note"><b>第5位 · 约15秒</b> 音乐慢慢换成阿拉伯音乐。说：“在我们阿拉伯文化里，土也非常重要……” 说完按 → 进入诗。</template>
+  <div class="credit">背景：也门希巴姆古城（泥砖建筑）· Jialiang Gao · Wikimedia Commons (CC BY-SA 3.0)</div>
+  <template class="note"><b>第5位 · 约15秒</b> 音乐慢慢换成阿拉伯音乐。“在我们阿拉伯文化里，土也非常重要……” → 按 → 进入诗。</template>
 </section>
 
-<!-- 23 · 阿拉伯文化中的土地 — poem (Arabic music plays here) -->
-<section class="scene arabic" data-chapter="今" data-member="5" data-transition="iris">
+<!-- 23 · 阿拉伯语的诗句 — the poem is the whole slide (music dips) -->
+<section class="scene arabic poem-scene" data-chapter="今" data-member="5" data-transition="fade">
   <div class="bg"><video data-src="assets/video/dust.mp4" data-m="assets/video/dust_720.mp4" poster="assets/img/poster/dust.jpg" muted loop playsinline></video></div>
   <div class="shade darker"></div>
   <div class="layer center">
     <div class="kicker rv">关于土 · 阿拉伯语的诗句</div>
     <div class="poem ar">
-      <div class="rv" style="--d:.6s">يَا تُرْبُ، يَا أَصْلَ الحَيَاةِ وَمَنْبَعَهَا</div><div class="rv" style="--d:1.4s">مِنْكَ الإِنْسَانُ نَشَأَ، وَمِنْكَ الزَّرْعُ أَثْمَرَا</div>
-      <div class="rv" data-step="1">نَمْشِي عَلَيْكَ وَنَغْفُلُ عَنْ أَفْضَالِكَ</div><div class="rv" data-step="1" style="--d:.8s">وَلَوْلَاكَ مَا عَاشَ الإِنْسَانُ أَوْ زَرَعَا</div>
-    </div>
-    <div data-step="2" style="margin-top:70px;display:flex;align-items:center;gap:46px" class="h-s">
-      <span class="rv">土是生命的开始</span><span class="rv gold" style="--d:.4s">·</span>
-      <span class="rv" style="--d:.6s">粮食依靠土地生长</span><span class="rv gold" style="--d:1s">·</span>
-      <span class="rv" style="--d:1.2s">我们常常忘记它的重要</span>
+      <div class="rv" style="--d:.8s;--t:1.8s">يَا تُرْبُ، يَا أَصْلَ الحَيَاةِ وَمَنْبَعَهَا</div><div class="rv" style="--d:1.8s;--t:1.8s">مِنْكَ الإِنْسَانُ نَشَأَ، وَمِنْكَ الزَّرْعُ أَثْمَرَا</div>
+      <div class="rv" data-step="1" style="--t:1.8s">نَمْشِي عَلَيْكَ وَنَغْفُلُ عَنْ أَفْضَالِكَ</div><div class="rv" data-step="1" style="--d:1s;--t:1.8s">وَلَوْلَاكَ مَا عَاشَ الإِنْسَانُ أَوْ زَرَعَا</div>
     </div>
   </div>
-  <template class="note"><b>第5位 · 约40秒</b> 读第一句 → 按 → 第二句出来，读第二句 → 按 → 用中文讲意思。</template>
+  <template class="note"><b>第5位 · 约25秒</b> 读第一句 → 按 → 第二句出来，读第二句 → 按 → 下一页讲意思。</template>
 </section>
 
-<!-- 27 · FINALE — the cup of soil -->
-<section class="scene finale" data-chapter="今" data-member="5" data-transition="iris">
-  <div class="bg kb-in"><video data-src="assets/video/v_weiriver.mp4" data-m="assets/video/v_weiriver_720.mp4" poster="assets/img/poster/v_weiriver.jpg" muted loop playsinline preload="none" data-start="8"></video></div>
-  <div class="shade dark"></div>
-  <div class="layer center">
-    <video src="assets/video/brush_tu.webm" muted playsinline preload="none" style="width:460px;height:460px;margin-bottom:-30px"></video>
-    <div class="h-m rv" style="--d:1.8s">它是生命的开始，也是文明的基础。</div>
-    <div class="chain h-s" style="margin-top:70px">
-      <span class="rv" data-step="1">没有土地</span><i class="rv" data-step="1" style="--d:.5s">→</i>
-      <span class="rv" data-step="1" style="--d:.8s">没有粮食</span><i class="rv" data-step="1" style="--d:1.3s">→</i>
-      <span class="rv" data-step="1" style="--d:1.6s">没有生命</span><i class="rv" data-step="1" style="--d:2.1s">→</i>
-      <span class="rv gold" data-step="1" style="--d:2.4s">哪来的文明？</span>
-    </div>
-  </div>
-  <template class="note"><b>第5位</b> 举起土杯：“最后，请大家看看我手里的这杯土……” → 按 → “没有土地，就没有粮食……哪来的文明？” → 按 → 下一页。</template>
-</section>
-
-<!-- 28 · 谢谢大家 — the whole journey of 土 as a summary -->
-<section class="scene finale thanks" data-chapter="今" data-member="5" data-transition="zoom">
-  <div class="bg"><video data-src="assets/video/dust.mp4" data-m="assets/video/dust_720.mp4" poster="assets/img/poster/dust.jpg" muted loop playsinline></video></div>
+<!-- 23b · 诗句的意思 — soil, seed, harvest -->
+<section class="scene arabic" data-chapter="今" data-member="5" data-transition="fade">
+  <div class="bg"><img src="assets/img/fx/oracle_scapula_blur30pxbrightness12.jpg" alt=""></div>
   <div class="shade darker"></div>
   <div class="layer center">
-    <div class="kicker rv" style="--d:.2s">一个字 · 三千年</div>
-    <div class="evo">
-      <div class="rv a-pop" style="--d:.6s"><div class="g"><img src="assets/glyph/jgw_gold.png" alt="甲骨文"></div><b>甲骨文</b><i>商</i></div>
-      <em class="rv" style="--d:1.0s">›</em>
-      <div class="rv a-pop" style="--d:1.2s"><div class="g"><img src="assets/glyph/jw_gold.png" alt="金文"></div><b>金文</b><i>周</i></div>
-      <em class="rv" style="--d:1.6s">›</em>
-      <div class="rv a-pop" style="--d:1.8s"><div class="g"><img src="assets/glyph/xz_gold.png" alt="小篆"></div><b>小篆</b><i>秦</i></div>
-      <em class="rv" style="--d:2.2s">›</em>
-      <div class="rv a-pop" style="--d:2.4s"><div class="g"><img class="plate" src="assets/img/book_lishu.jpg" alt="隶书"></div><b>隶书</b><i>汉</i></div>
-      <em class="rv" style="--d:2.8s">›</em>
-      <div class="rv a-pop" style="--d:3.0s"><div class="g"><img src="assets/img/tu_gold.png" alt="楷书"></div><b>楷书</b><i>今天</i></div>
+    <div class="kicker rv">这首诗告诉我们</div>
+    <div class="trio">
+      <figure class="rv a-pop" style="--d:.4s"><div class="ph"><img src="assets/img/m5/soil.jpg" alt="土"></div><figcaption>土是生命的开始</figcaption></figure>
+      <figure class="rv a-pop" style="--d:1.2s"><div class="ph"><img src="assets/img/m5/sprout.jpg" alt="发芽"></div><figcaption>植物和粮食依靠土地生长</figcaption></figure>
+      <figure class="rv a-pop" style="--d:2s"><div class="ph"><img src="assets/img/m5/field.jpg" alt="田地"></div><figcaption>我们却常常忘记它的重要</figcaption></figure>
     </div>
-    <div class="evo-line rv" style="--d:3.4s"><span class="gold">图画</span> → <span class="gold">笔画</span>　·　<span class="gold">复杂</span> → <span class="gold">简单</span></div>
-    <div class="thx rv a-scale" data-step="1">谢谢大家！</div>
-    <div class="pinyin rv" data-step="1" style="--d:.6s">Xièxie dàjiā</div>
   </div>
-  <div class="credit">甲骨文、金文、小篆：《汉字文化》第152页 · 隶书：教材插图 东汉《西峡颂》</div>
-  <template class="note"><b>第5位</b> 字形自己一个一个出来（约4秒）。然后按 → “谢谢大家！”（锣声）</template>
+  <div class="credit" data-credit-trio>图片：中国黄土地貌、黄土高原 · Wikimedia Commons (CC BY-SA 3.0)</div>
+  <template class="note"><b>第5位 · 约20秒</b> “这首诗告诉我们，土是生命的开始……”</template>
+</section>
+
+<!-- 27 · FINALE — a hand holding earth: the real end of the presentation -->
+<section class="scene finale" data-chapter="今" data-member="5" data-transition="fade">
+  <div class="bg kb-in" style="--kb:24s"><img src="assets/img/m5/hand_soil.jpg" alt=""></div>
+  <div class="shade" style="background:radial-gradient(ellipse at 50% 40%,rgba(10,7,4,.35) 0%,rgba(10,7,4,.85) 70%)"></div>
+  <div class="layer center">
+    <video src="assets/video/brush_tu.webm" muted playsinline preload="none" style="width:420px;height:420px;margin-top:-60px;margin-bottom:-20px"></video>
+    <div class="h-m rv" style="--d:2.4s;--t:2s">它是生命的开始，也是文明的基础。</div>
+    <div class="chain-col h-s" style="margin-top:56px">
+      <span class="rv" data-step="1" style="--d:1.4s">没有土地，就没有粮食；</span>
+      <span class="rv" data-step="1" style="--d:3s">没有粮食，就没有生命；</span>
+      <span class="rv gold" data-step="1" style="--d:4.6s">没有生命，哪来的文明？</span>
+    </div>
+    <div class="pinyin rv" data-step="2" style="margin-top:60px;font-size:34px">谢谢大家 · Xièxie dàjiā</div>
+  </div>
+  <div class="credit" data-credit-hand>背景：黄土高原 · Wikimedia Commons (CC BY-SA 3.0)</div>
+  <template class="note"><b>第5位</b> 举起土杯：“最后，请大家看看我手里的这杯土……” → 按（音乐慢慢变小）→ “没有土地，就没有粮食……哪来的文明？” → 停两秒 → 按 → “谢谢大家！”</template>
 </section>
 
 <!-- 30 · 最后一页：教材页码 · 资料来源 · 成员分工 -->
@@ -669,7 +668,8 @@ window.TU_GROUP = {
 </div>
 <div id="notes"></div>
 <div id="rotate">↻ 横屏观看效果最好 · أدِر الجوال أفقيًا</div>
-<script src="js/deck.js?v=14"></script>
-<script src="js/sound.js?v=14"></script>
+<script src="js/deck.js?v=15"></script>
+<script src="js/sound.js?v=15"></script>
+<script src="js/fx5.js?v=15"></script>
 </body>
 </html>

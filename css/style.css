@@ -337,7 +337,7 @@ body.show-grid #stage::before { content: ''; position: absolute; inset: 0; z-ind
 .poem > div { text-align: center; white-space: nowrap; }
 .chain { display: flex; align-items: center; gap: 30px; }
 .chain i { font-style: normal; color: var(--gold); opacity: .8; }
-.poem { font-family: 'Aref Ruqaa', var(--arabic); font-weight: 700; font-size: 74px; column-gap: 90px; line-height: 1.75; row-gap: 26px;
+.poem { font-family: 'Scheherazade New', var(--arabic); font-weight: 700; font-size: 64px; column-gap: 90px; line-height: 1.9; row-gap: 26px;
   border-top: 2px solid rgba(201,162,74,.45); border-bottom: 2px solid rgba(201,162,74,.45); padding: 26px 0; }
 .ms { position: absolute; margin: 0; padding: 14px 14px 10px; background: #e9dcc0; box-shadow: 0 30px 60px rgba(0,0,0,.6); }
 .ms img { display: block; height: 470px; width: auto; }
@@ -355,3 +355,31 @@ body.show-grid #stage::before { content: ''; position: absolute; inset: 0; z-ind
 .evo-line { font-size: 36px; margin-top: 40px; color: var(--paper2); letter-spacing: .08em; }
 .thx { font-family: var(--serif); font-weight: 700; font-size: 150px; margin-top: 40px; color: var(--paper);
   text-shadow: 0 0 60px rgba(201,162,74,.45); letter-spacing: .08em; }
+
+/* ===== member 5 redesign ===== */
+.dustform-wrap { position: absolute; }
+.dustform-wrap canvas, .dustform-wrap .dustform-final { position: absolute; inset: 0; width: 100%; height: 100%; }
+.dustform-final { object-fit: contain; padding: 4%; opacity: 0; transition: opacity 1.6s ease; filter: drop-shadow(0 0 40px rgba(201,162,74,.35)); }
+.dustform-final.on { opacity: 1; }
+/* falling ginkgo leaf */
+.leaf { position: absolute; left: 1180px; top: -160px; width: 120px; opacity: 0; filter: drop-shadow(0 12px 18px rgba(0,0,0,.5)); }
+.scene.is-active .leaf { animation: leaf-fall 6.5s cubic-bezier(.35,.1,.45,1) .6s forwards; }
+@keyframes leaf-fall {
+  0% { opacity: 0; transform: translate(0,0) rotate(-20deg); }
+  6% { opacity: 1; }
+  25% { transform: translate(-140px, 220px) rotate(25deg); }
+  45% { transform: translate(40px, 420px) rotate(-30deg); }
+  65% { transform: translate(-120px, 620px) rotate(20deg); }
+  85% { transform: translate(-30px, 790px) rotate(-8deg); }
+  100% { opacity: 1; transform: translate(-60px, 860px) rotate(72deg); }
+}
+.ground { position: absolute; left: 0; right: 0; top: 860px; height: 220px; background: linear-gradient(180deg, rgba(90,64,40,.0), rgba(60,42,26,.85)); }
+/* meaning: three photos */
+.trio { display: grid; grid-template-columns: repeat(3, 460px); gap: 50px; margin-top: 50px; }
+.trio figure { margin: 0; overflow: hidden; }
+.trio .ph { height: 380px; overflow: hidden; }
+.trio .ph img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.04); }
+.scene.is-active .trio .ph img { animation: kb-in 14s linear both; }
+.trio figcaption { font-family: var(--serif); font-size: 36px; padding-top: 22px; text-align: center; color: var(--paper); }
+.trio figcaption small { display: block; font-size: 24px; color: var(--gold2); margin-top: 6px; letter-spacing: .1em; }
+.chain-col { display: flex; flex-direction: column; align-items: center; gap: 14px; }
