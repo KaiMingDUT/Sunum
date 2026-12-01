@@ -437,3 +437,6 @@ body.show-grid #stage::before { content: ''; position: absolute; inset: 0; z-ind
 .scene.is-active .leaf.l2 { animation: leaf-fall 5s cubic-bezier(.35,.1,.45,1) 1.1s forwards; }
 .scene.is-active .leaf.l3 { animation: leaf-fall 5.5s cubic-bezier(.35,.1,.45,1) 1.9s forwards; }
 .scene.is-active .cloud span { animation: fly-in .9s cubic-bezier(.2,.8,.2,1) var(--d) both, drift 7s ease-in-out calc(var(--d) + .9s) infinite alternate; }
+.meaning3 { display: flex; justify-content: center; align-items: center; gap: 34px; text-shadow: 0 4px 24px rgba(0,0,0,.8); }
+.meaning3 b { font-weight: 700; }
+.meaning3 i { font-style: normal; opacity: .8; }
