@@ -7,7 +7,7 @@
   let arabH = null, finH = null;
   const ARAB_POEM = 0.16, FIN_LOW = 0.12, PIANO_VOL = 0.22;
   const BED_VOL = 0.24, DUCK = 0.08, CUE_VOL = 0.45, FINALE_VOL = 0.45, ARAB_VOL = 0.36;   // levels matched by loudness (LUFS)
-  const V = '?v=19';   // cache-busting: a new version is fetched after every update
+  const V = '?v=20';   // cache-busting: a new version is fetched after every update
   const store = { get(k, d) { try { const v = localStorage.getItem('tu-' + k); return v == null ? d : v === '1'; } catch (e) { return d; } },
                   set(k, v) { try { localStorage.setItem('tu-' + k, v ? '1' : '0'); } catch (e) {} } };
   let musicOn = store.get('music', true), sfxOn = store.get('sfx', true);
@@ -92,7 +92,7 @@
   const lastPage = () => scenes()[scenes().length - 1];
   
   let cur = null, timers = [];
-  const SFX_VOL = { swish: 0.35, whoosh: 0.5, impact: 0.6, boom: 0.7, leaf: 0.6, soil: 0.55 };
+  const SFX_VOL = { gong_real: 0.5, swish: 0.35, whoosh: 0.5, impact: 0.6, boom: 0.7, leaf: 0.6, soil: 0.55 };
   function schedule(sc, els) {
     els.forEach(el => { const t = setTimeout(() => { if (cur === sc) cue(el.dataset.sfx, SFX_VOL[el.dataset.sfx] || 0.5); }, +(el.dataset.sfxAt || 0)); timers.push(t); });
   }
@@ -100,6 +100,7 @@
     cur = sc; timers.forEach(clearTimeout); timers = [];
     schedule(sc, [...sc.querySelectorAll('[data-sfx]')].filter(el => !el.closest('[data-step]')));
     if (sc === lastPage() && !sc.dataset.member) { mode = 'end'; stopCues(3); bedTo(0, 3); return; }
+    if (sc.classList.contains('thanks')) hTo(finH, FINALE_VOL, 2.5);      // music comes back up for 谢谢大家
     if (sc.classList.contains('finale')) {                       // finale: the Arabic track's climax and calm outro
       if (mode !== 'finale') { const fromArabic = mode === 'arabic'; mode = 'finale'; bedTo(0, 2.5); stopCues(fromArabic ? 3.5 : 1); finH = cue('arabic_finale', FINALE_VOL, { music: true, fadeIn: fromArabic ? 2.5 : 1 }); }
       return;
@@ -123,7 +124,6 @@
     if (dir > 0) schedule(sc, [...sc.querySelectorAll(`[data-step="${step}"] [data-sfx], [data-step="${step}"][data-sfx]`)]);
     if (!sc.classList.contains('finale')) return;
     if (step === 1) hTo(finH, FIN_LOW, dir > 0 ? 2.5 : 1.5);             // music sinks before the closing question
-    if (step === 2) { hTo(finH, FINALE_VOL, 3); if (dir > 0) cue('gong_real', 0.5); }   // and returns, soft, for 谢谢大家
     if (step === 0) hTo(finH, FINALE_VOL, 1.5);
   }
 

@@ -411,3 +411,13 @@ body.show-grid #stage::before { content: ''; position: absolute; inset: 0; z-ind
 .poem.framed { width: 1560px; font-size: 58px; padding: 40px 80px; column-gap: 80px; }
 .poem.framed::before { left: -17px; } .poem.framed::after { right: -17px; }
 .poem.framed::before, .poem.framed::after { background: #17110d; padding: 0 6px; line-height: 1; }
+/* poem v2: two verses, each a row of two equal hemistichs (RTL), never wider than the frame */
+.poem2 { direction: rtl; width: 1600px; margin-top: 50px; padding: 44px 70px; font-family: 'Scheherazade New', var(--arabic); font-weight: 700;
+  font-size: 54px; line-height: 2.1; color: var(--gold); text-shadow: 0 0 40px rgba(201,162,74,.3); box-sizing: border-box; }
+.poem2.framed { position: relative; border: 1px solid rgba(201,162,74,.35); background: linear-gradient(180deg, rgba(11,8,6,.55), rgba(11,8,6,.78)); box-shadow: 0 0 0 10px rgba(201,162,74,.06), 0 40px 80px rgba(0,0,0,.6); }
+.poem2.framed::before, .poem2.framed::after { content: '✦'; position: absolute; top: 50%; transform: translateY(-50%); color: var(--gold); font-size: 34px; background: #17110d; padding: 0 6px; line-height: 1; }
+.poem2.framed::before { right: -17px; } .poem2.framed::after { left: -17px; }
+.poem2 .verse { display: flex; justify-content: space-between; align-items: baseline; gap: 60px; }
+.poem2 .verse > span { flex: 1 1 0; text-align: center; white-space: nowrap; padding: 6px 0; }
+/* ink reveal without cutting off vowel marks above/below the line */
+@keyframes ink-rtl { from { clip-path: inset(-60% -4% -60% 100%); opacity: .2; } to { clip-path: inset(-60% -4% -60% -4%); opacity: 1; } }
