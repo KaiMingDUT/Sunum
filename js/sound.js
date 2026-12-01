@@ -1,17 +1,17 @@
 /* 土 · Sound layer — the group's chosen track, cut into parts:
    bed (opening 0–12 s, then a seamless calm loop 12–52 s under the speakers), chapter stingers,
-   finale (bright section → climax) and a real Chinese gong on the last line.
+   an Arabic track under member 5's Arabic poem, finale (bright section → climax) and a real Chinese gong on the last line.
    Listens to deck events (deck:start, deck:scene, deck:step). M = music on/off, S = cues on/off. */
 (() => {
   const A = 'assets/audio/';
-  const BED_VOL = 0.24, DUCK = 0.08, CUE_VOL = 0.7, FINALE_VOL = 0.55;
+  const BED_VOL = 0.24, DUCK = 0.08, CUE_VOL = 0.7, FINALE_VOL = 0.55, ARAB_VOL = 0.34;
   const store = { get(k, d) { try { const v = localStorage.getItem('tu-' + k); return v == null ? d : v === '1'; } catch (e) { return d; } },
                   set(k, v) { try { localStorage.setItem('tu-' + k, v ? '1' : '0'); } catch (e) {} } };
   let musicOn = store.get('music', true), sfxOn = store.get('sfx', true);
   const httpOK = /^https?:$/.test(location.protocol);   // file:// cannot fetch/decode → plain <audio> fallback
   let ctx = null, master, bedGain, cueGain, started = false, bedSrc = null, mode = 'bed', chapterCount = 0;
   const buf = {}, raw = {}, el = {};
-  const FILES = ['bed', 'sting_a', 'sting_b', 'finale', 'gong_real'];
+  const FILES = ['bed', 'sting_a', 'sting_b', 'finale', 'gong_real', 'arabic'];
   window.__sfxLog = [];
   window.__snd = () => ({ ctx: ctx && ctx.state, bedPlaying: !!bedSrc, bedVol: bedGain ? +bedGain.gain.value.toFixed(2) : (el.bed ? el.bed.volume : 0), mode, decoded: Object.keys(buf) });
   if (httpOK && window.fetch) FILES.forEach(n => { raw[n] = fetch(A + n + '.m4a').then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }); });
@@ -54,14 +54,16 @@
 
   // ---------- one-shot cues (stingers, finale, gong)
   const live = new Set();
-  function cue(name, vol, { music = false } = {}) {
+  function cue(name, vol, { music = false, loop = null, fadeIn = 0 } = {}) {
     if (music ? !musicOn : !sfxOn) return null;
     window.__sfxLog.push(name);
     if (ctx && buf[name]) {
-      const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = buf[name]; g.gain.value = vol;
+      const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = buf[name];
+      if (loop) { s.loop = true; s.loopStart = loop[0]; s.loopEnd = Math.min(loop[1], buf[name].duration); }
+      if (fadeIn) { const t = ctx.currentTime; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + fadeIn); } else g.gain.value = vol;
       s.connect(g); g.connect(cueGain); s.start(); const h = { s, g }; live.add(h); s.onended = () => live.delete(h); return h;
     } else if (el[name]) {
-      const a = el[name].cloneNode(); a.volume = Math.min(1, vol); const p = a.play(); if (p) p.catch(() => {}); const h = { a }; live.add(h); a.onended = () => live.delete(h); return h;
+      const a = el[name].cloneNode(); a.loop = !!loop; a.volume = fadeIn ? 0 : Math.min(1, vol); const p = a.play(); if (fadeIn) elFade(a, Math.min(1, vol), fadeIn); if (p) p.catch(() => {}); const h = { a }; live.add(h); a.onended = () => live.delete(h); return h;
     }
     return null;
   }
@@ -75,11 +77,16 @@
   const scenes = () => [...document.querySelectorAll('.scene')];
   const finaleScene = () => scenes().filter(s => s.dataset.member).pop();
   const lastPage = () => scenes()[scenes().length - 1];
+  const arabicScene = () => document.querySelector('.scene.arabic');
 
   function onScene(sc) {
     if (sc === lastPage() && !sc.dataset.member) { mode = 'end'; stopCues(3); bedTo(0, 3); return; }
     if (sc === finaleScene()) {                       // finale: bright section rising to the climax
       if (mode !== 'finale') { mode = 'finale'; bedTo(0, 2.5); stopCues(1); cue('finale', FINALE_VOL, { music: true }); }
+      return;
+    }
+    if (sc === arabicScene()) {                      // member 5's Arabic part: the Arabic track replaces the bed
+      if (mode !== 'arabic') { mode = 'arabic'; bedTo(0, 2); stopCues(1); cue('arabic', ARAB_VOL, { music: true, loop: [8, 70], fadeIn: 3 }); }
       return;
     }
     if (mode !== 'bed') { mode = 'bed'; stopCues(1.5); if (musicOn) { if (ctx && !bedSrc) startBed(12); else bedTo(BED_VOL, 2.5); } }
@@ -107,7 +114,7 @@
   }
   function toggleMusic() {
     musicOn = !musicOn; store.set('music', musicOn);
-    if (started) { if (musicOn) { if (mode === 'bed') startBed(12); } else { stopBed(); if (mode === 'finale') stopCues(1); } }
+    if (started) { if (musicOn) { if (mode === 'bed') startBed(12); } else { stopBed(); if (mode === 'finale' || mode === 'arabic') stopCues(1); } }
     syncButtons();
   }
   function toggleSfx() { sfxOn = !sfxOn; store.set('sfx', sfxOn); syncButtons(); }

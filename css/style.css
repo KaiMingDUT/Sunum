@@ -330,3 +330,10 @@ body.show-grid #stage::before { content: ''; position: absolute; inset: 0; z-ind
   background: linear-gradient(90deg, rgba(201,162,74,.15), rgba(201,162,74,.85)); clip-path: polygon(0 0, calc(100% - 40px) 0, 100% 50%, calc(100% - 40px) 100%, 0 100%); }
 .cmp-arrow span { font-size: 26px; font-weight: 700; color: var(--ink); letter-spacing: .2em; }
 .cmp-mark { position: absolute; left: 1150px; top: 862px; font-size: 20px; color: var(--gold); white-space: nowrap; }
+
+/* member 5: Arabic poem (two verses, hemistichs side by side) and the closing chain */
+.poem { display: grid; grid-template-columns: 1fr 1fr; column-gap: 110px; row-gap: 34px; margin-top: 60px; width: 1660px;
+  font-size: 66px; line-height: 1.7; color: var(--gold); text-shadow: 0 0 40px rgba(201,162,74,.35); }
+.poem > div { text-align: center; white-space: nowrap; }
+.chain { display: flex; align-items: center; gap: 30px; }
+.chain i { font-style: normal; color: var(--gold); opacity: .8; }
