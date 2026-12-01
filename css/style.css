@@ -402,3 +402,12 @@ body.show-grid #stage::before { content: ''; position: absolute; inset: 0; z-ind
 .leaf.l3 { left: 1500px; width: 54px; filter: blur(2.5px); }
 .scene.is-active .leaf.l2 { animation: leaf-fall 8s cubic-bezier(.35,.1,.45,1) 2.2s forwards; }
 .scene.is-active .leaf.l3 { animation: leaf-fall 9s cubic-bezier(.35,.1,.45,1) 3.6s forwards; }
+.watermark { left: 0; right: 0; top: 170px; text-align: center; font-family: 'Scheherazade New', var(--arabic); font-weight: 700; font-size: 620px; line-height: 1; color: var(--gold); opacity: .05; }
+.poem.framed { position: relative; padding: 46px 70px; border: 1px solid rgba(201,162,74,.35); background: linear-gradient(180deg, rgba(11,8,6,.55), rgba(11,8,6,.75)); box-shadow: 0 0 0 10px rgba(201,162,74,.06), 0 40px 80px rgba(0,0,0,.6); }
+.poem.framed::before, .poem.framed::after { content: '✦'; position: absolute; top: 50%; transform: translateY(-50%); color: var(--gold); font-size: 34px; opacity: .8; }
+.poem.framed::before { left: 22px; } .poem.framed::after { right: 22px; }
+.scene.is-active .geo { animation: geo-drift 40s linear both; }
+@keyframes geo-drift { from { transform: scale(1.04); } to { transform: scale(1.12) rotate(1deg); } }
+.poem.framed { width: 1560px; font-size: 58px; padding: 40px 80px; column-gap: 80px; }
+.poem.framed::before { left: -17px; } .poem.framed::after { right: -17px; }
+.poem.framed::before, .poem.framed::after { background: #17110d; padding: 0 6px; line-height: 1; }

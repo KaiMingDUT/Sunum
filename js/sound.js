@@ -7,7 +7,7 @@
   let arabH = null, finH = null;
   const ARAB_POEM = 0.16, FIN_LOW = 0.12, PIANO_VOL = 0.22;
   const BED_VOL = 0.24, DUCK = 0.08, CUE_VOL = 0.45, FINALE_VOL = 0.45, ARAB_VOL = 0.36;   // levels matched by loudness (LUFS)
-  const V = '?v=18';   // cache-busting: a new version is fetched after every update
+  const V = '?v=19';   // cache-busting: a new version is fetched after every update
   const store = { get(k, d) { try { const v = localStorage.getItem('tu-' + k); return v == null ? d : v === '1'; } catch (e) { return d; } },
                   set(k, v) { try { localStorage.setItem('tu-' + k, v ? '1' : '0'); } catch (e) {} } };
   let musicOn = store.get('music', true), sfxOn = store.get('sfx', true);
@@ -26,17 +26,21 @@
     if (started) return; started = true;
     try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
     const AC = window.AudioContext || window.webkitAudioContext;
-    if (AC && httpOK) {
+    if (AC) {
       ctx = new AC();
       master = ctx.createGain(); master.connect(ctx.destination);
       bedGain = ctx.createGain(); bedGain.gain.value = 0; bedGain.connect(master);
       cueGain = ctx.createGain(); cueGain.gain.value = 1; cueGain.connect(master);
       ctx.resume?.();
       try { const b = ctx.createBuffer(1, 1, 22050), s = ctx.createBufferSource(); s.buffer = b; s.connect(ctx.destination); s.start(0); } catch (e) {}
-      FILES.forEach(n => (raw[n] || Promise.reject()).then(b => new Promise((ok, no) => ctx.decodeAudioData(b, ok, no)))
-        .then(d => { buf[n] = d; if (n === 'bed' && musicOn && mode === 'bed') startBed(0); }).catch(() => {}));
-    } else {
-      FILES.forEach(n => { const a = new Audio(A + n + '.m4a' + V); a.preload = 'auto'; el[n] = a; });
+    }
+    const decode = (n, ab) => new Promise((ok, no) => ctx.decodeAudioData(ab, ok, no)).then(d => { buf[n] = d; if (n === 'bed' && musicOn && mode === 'bed') startBed(0); }).catch(() => {});
+    if (ctx && httpOK) FILES.forEach(n => (raw[n] || Promise.reject()).then(b => decode(n, b)).catch(() => {}));
+    else {
+      // file:// (the offline copy): short cues come embedded, so they still play instantly through Web Audio; music streams via <audio>
+      const emb = window.SFX_DATA || {};
+      if (ctx) Object.keys(emb).forEach(n => { const bin = atob(emb[n]), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); decode(n, u.buffer); });
+      FILES.forEach(n => { if (ctx && emb[n]) return; const a = new Audio(A + n + '.m4a' + V); a.preload = 'auto'; el[n] = a; });
       el.bed.loop = true; el.bed.volume = 0;
       if (musicOn) startBed(0);
     }
@@ -44,15 +48,16 @@
   }
 
   // ---------- bed: opening, then loop 12–52 s
+  const bedBuf = () => ctx && httpOK;     // offline the bed streams through <audio>
   function startBed(offset) {
-    if (ctx) {
+    if (bedBuf()) {
       if (!buf.bed || bedSrc) { if (bedSrc) ramp(bedGain, BED_VOL, 2); return; }
       bedSrc = ctx.createBufferSource(); bedSrc.buffer = buf.bed; bedSrc.loop = true;
       bedSrc.loopStart = 12; bedSrc.loopEnd = Math.min(52, buf.bed.duration);
       bedSrc.connect(bedGain); bedSrc.start(0, offset || 0); ramp(bedGain, BED_VOL, 2.5);
     } else if (el.bed) { const p = el.bed.play(); if (p) p.catch(() => {}); elFade(el.bed, BED_VOL, 2.5); }
   }
-  function bedTo(v, sec) { if (ctx) ramp(bedGain, v, sec); else elFade(el.bed, v, sec); }
+  function bedTo(v, sec) { if (bedBuf()) ramp(bedGain, v, sec); else elFade(el.bed, v, sec); }
   function stopBed() { bedTo(0, 1); }
 
   // ---------- one-shot cues (stingers, finale, gong)
@@ -104,7 +109,7 @@
       if (mode !== 'arabic') { mode = 'arabic'; bedTo(0, 3.5); stopCues(2); arabH = cue('arabic', ARAB_VOL, { music: true, loop: [8, 70], fadeIn: 4.5, offset: 3 }); }
       return;
     }
-    if (mode !== 'bed') { const was = mode; mode = 'bed'; stopCues(was === 'arabic' ? 3 : 1.5); if (musicOn) { if (ctx && !bedSrc) startBed(12); else bedTo(BED_VOL, 2.5); } }
+    if (mode !== 'bed') { const was = mode; mode = 'bed'; stopCues(was === 'arabic' ? 3 : 1.5); if (musicOn) { if (bedBuf() && !bedSrc) startBed(12); else if (!bedBuf()) startBed(); else bedTo(BED_VOL, 2.5); } }
     if (sc.classList.contains('chapter')) {             // a member starts: short passage from the song, bed dips
       chapterCount++;
       if (musicOn || sfxOn) {
@@ -140,6 +145,6 @@
   document.querySelectorAll('[data-sound="music"]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); toggleMusic(); }));
   document.querySelectorAll('[data-sound="sfx"]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); toggleSfx(); }));
   addEventListener('keydown', e => { if (e.target.closest('input,textarea') || e.metaKey || e.ctrlKey) return; if (e.key === 'm' || e.key === 'M') toggleMusic(); if (e.key === 's' || e.key === 'S') toggleSfx(); });
-  document.addEventListener('visibilitychange', () => { if (!started) return; if (ctx) { document.hidden ? ctx.suspend() : ctx.resume(); } else if (el.bed) { document.hidden ? el.bed.pause() : (musicOn && el.bed.play().catch(() => {})); } });
+  document.addEventListener('visibilitychange', () => { if (!started) return; if (ctx) { document.hidden ? ctx.suspend() : ctx.resume(); } if (el.bed && !bedBuf()) { document.hidden ? el.bed.pause() : (musicOn && mode === 'bed' && el.bed.play().catch(() => {})); } });
   syncButtons();
 })();

@@ -87,7 +87,7 @@
       if (!cv.closest('.scene').classList.contains('is-active')) return;
       ctx.clearRect(0, 0, W, H);
       for (const m of M) { m.y -= m.v; m.w += .01; m.x += Math.sin(m.w) * .3; if (m.y < -10) { m.y = H + 10; m.x = Math.random() * W; }
-        ctx.globalAlpha = m.a; ctx.fillStyle = '#e8c27a'; ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, 6.28); ctx.fill(); }
+        ctx.globalAlpha = m.a; ctx.fillStyle = '#e6c779'; ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, 6.28); ctx.fill(); }
       ctx.globalAlpha = 1; requestAnimationFrame(frame);
     };
     requestAnimationFrame(frame);
