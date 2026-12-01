@@ -4,15 +4,15 @@
    Listens to deck events (deck:start, deck:scene, deck:step). M = music on/off, S = cues on/off. */
 (() => {
   const A = 'assets/audio/';
-  const BED_VOL = 0.24, DUCK = 0.08, CUE_VOL = 0.7, FINALE_VOL = 0.55, ARAB_VOL = 0.42;
-  const V = '?v=13';   // cache-busting: a new version is fetched after every update
+  const BED_VOL = 0.24, DUCK = 0.08, CUE_VOL = 0.45, FINALE_VOL = 0.45, ARAB_VOL = 0.36;   // levels matched by loudness (LUFS)
+  const V = '?v=14';   // cache-busting: a new version is fetched after every update
   const store = { get(k, d) { try { const v = localStorage.getItem('tu-' + k); return v == null ? d : v === '1'; } catch (e) { return d; } },
                   set(k, v) { try { localStorage.setItem('tu-' + k, v ? '1' : '0'); } catch (e) {} } };
   let musicOn = store.get('music', true), sfxOn = store.get('sfx', true);
   const httpOK = /^https?:$/.test(location.protocol);   // file:// cannot fetch/decode → plain <audio> fallback
   let ctx = null, master, bedGain, cueGain, started = false, bedSrc = null, mode = 'bed', chapterCount = 0;
   const buf = {}, raw = {}, el = {};
-  const FILES = ['bed', 'sting_a', 'sting_b', 'finale', 'gong_real', 'arabic'];
+  const FILES = ['bed', 'sting_a', 'sting_b', 'gong_real', 'arabic', 'arabic_finale'];
   window.__sfxLog = [];
   window.__snd = () => ({ ctx: ctx && ctx.state, bedPlaying: !!bedSrc, bedVol: bedGain ? +bedGain.gain.value.toFixed(2) : (el.bed ? el.bed.volume : 0), mode, decoded: Object.keys(buf) });
   if (httpOK && window.fetch) FILES.forEach(n => { raw[n] = fetch(A + n + '.m4a' + V).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }); });
@@ -80,8 +80,8 @@
   
   function onScene(sc) {
     if (sc === lastPage() && !sc.dataset.member) { mode = 'end'; stopCues(3); bedTo(0, 3); return; }
-    if (sc.classList.contains('finale')) {                       // finale: bright section rising to the climax
-      if (mode !== 'finale') { const fromArabic = mode === 'arabic'; mode = 'finale'; bedTo(0, 2.5); stopCues(fromArabic ? 3.5 : 1); cue('finale', FINALE_VOL, { music: true, fadeIn: fromArabic ? 3 : 0 }); }
+    if (sc.classList.contains('finale')) {                       // finale: the Arabic track's climax and calm outro
+      if (mode !== 'finale') { const fromArabic = mode === 'arabic'; mode = 'finale'; bedTo(0, 2.5); stopCues(fromArabic ? 3.5 : 1); cue('arabic_finale', FINALE_VOL, { music: true, fadeIn: fromArabic ? 2.5 : 1 }); }
       return;
     }
     if (sc.classList.contains('arabic')) {                      // member 5's Arabic part: the Arabic track replaces the bed
@@ -99,7 +99,7 @@
     }
   }
   function onStep(sc, step, dir) {
-    if (dir > 0 && sc.classList.contains('thanks') && step === 1) cue('gong_real', 0.9);
+    if (dir > 0 && sc.classList.contains('thanks') && step === 1) cue('gong_real', 0.8);
   }
 
   document.addEventListener('deck:start', init);
