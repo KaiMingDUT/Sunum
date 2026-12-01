@@ -7,14 +7,14 @@
   let arabH = null, finH = null;
   const ARAB_POEM = 0.16, FIN_LOW = 0.12, PIANO_VOL = 0.22;
   const BED_VOL = 0.24, DUCK = 0.08, CUE_VOL = 0.45, FINALE_VOL = 0.45, ARAB_VOL = 0.36;   // levels matched by loudness (LUFS)
-  const V = '?v=31';   // cache-busting: a new version is fetched after every update
+  const V = '?v=33';   // cache-busting: a new version is fetched after every update
   const store = { get(k, d) { try { const v = localStorage.getItem('tu-' + k); return v == null ? d : v === '1'; } catch (e) { return d; } },
                   set(k, v) { try { localStorage.setItem('tu-' + k, v ? '1' : '0'); } catch (e) {} } };
   let musicOn = store.get('music', true), sfxOn = store.get('sfx', true);
   const httpOK = /^https?:$/.test(location.protocol);   // file:// cannot fetch/decode → plain <audio> fallback
   let ctx = null, master, bedGain, cueGain, started = false, bedSrc = null, mode = 'bed', chapterCount = 0;
   const buf = {}, raw = {}, el = {};
-  const FILES = ['bed', 'sting_a', 'sting_b', 'gong_real', 'arabic', 'arabic_finale', 'leaf', 'soil', 'whoosh', 'swish', 'impact', 'boom'];
+  const FILES = ['bed', 'sting_a', 'sting_b', 'gong_real', 'arabic', 'arabic_finale', 'whoosh', 'impact', 'boom'];
   window.__sfxLog = [];
   window.__snd = () => ({ ctx: ctx && ctx.state, bedPlaying: !!bedSrc, bedVol: bedGain ? +bedGain.gain.value.toFixed(2) : (el.bed ? el.bed.volume : 0), mode, decoded: Object.keys(buf) });
   if (httpOK && window.fetch) FILES.forEach(n => { raw[n] = fetch(A + n + '.m4a' + V).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }); });
@@ -37,18 +37,17 @@
     const decode = (n, ab) => new Promise((ok, no) => ctx.decodeAudioData(ab, ok, no)).then(d => { buf[n] = d; if (n === 'bed' && musicOn && mode === 'bed') startBed(0); }).catch(() => {});
     if (ctx && httpOK) FILES.forEach(n => (raw[n] || Promise.reject()).then(b => decode(n, b)).catch(() => {}));
     else {
-      // file:// (the offline copy): short cues come embedded, so they still play instantly through Web Audio; music streams via <audio>
+      // file:// (the offline copy): all audio comes embedded and decodes into Web Audio, the same path as online
       const emb = window.SFX_DATA || {};
-      if (ctx) Object.keys(emb).forEach(n => { const bin = atob(emb[n]), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); decode(n, u.buffer); });
+      if (ctx) Object.keys(emb).forEach((n, k) => setTimeout(() => { const bin = atob(emb[n]), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); decode(n, u.buffer); }, k * 60));
       FILES.forEach(n => { if (ctx && emb[n]) return; const a = new Audio(A + n + '.m4a' + V); a.preload = 'auto'; el[n] = a; });
-      el.bed.loop = true; el.bed.volume = 0;
-      if (musicOn) startBed(0);
+      if (el.bed) { el.bed.loop = true; el.bed.volume = 0; if (musicOn) startBed(0); }
     }
     syncButtons();
   }
 
   // ---------- bed: opening, then loop 12–52 s
-  const bedBuf = () => ctx && httpOK;     // offline the bed streams through <audio>
+  const bedBuf = () => !!ctx && (httpOK || !!window.SFX_DATA);     // online and offline both use Web Audio buffers
   function startBed(offset) {
     if (bedBuf()) {
       if (!buf.bed || bedSrc) { if (bedSrc) ramp(bedGain, BED_VOL, 2); return; }

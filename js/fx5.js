@@ -94,9 +94,3 @@
   }
   document.addEventListener('deck:scene', e => e.detail.scene.querySelectorAll('canvas.motes').forEach(run));
 })();
-
-/* the brush-written 土 plays faster so the slides keep their pace */
-(() => {
-  const speed = v => { v.playbackRate = 1.6; v.addEventListener('play', () => { v.playbackRate = 1.6; }); };
-  document.querySelectorAll('video[src*="brush_tu"]').forEach(speed);
-})();

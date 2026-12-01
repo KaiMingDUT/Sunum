@@ -87,7 +87,7 @@
     if (play) { attach(v, true); try { v.currentTime = parseFloat(v.dataset.start || 0); } catch (e) {} v.muted = true; const p = v.play(); if (p) p.catch(() => {}); }
     else v.pause();
   });
-  const preload = (i) => { const sc = scenes[i]; if (!sc) return; sc.querySelectorAll('video').forEach(v => attach(v, true)); };
+  const preload = (i) => { [i, i + 1].forEach(k => { const sc = scenes[k]; if (!sc) return; sc.querySelectorAll('video').forEach(v => attach(v, true)); sc.querySelectorAll('img').forEach(im => { if (im.decode) im.decode().catch(() => {}); }); }); };
   // keep media only for the current scene and its neighbours
   const trim = (i, keep) => scenes.forEach((sc, j) => { if (Math.abs(j - i) > 2 && sc !== keep) sc.querySelectorAll('video').forEach(detach); });
 
@@ -110,8 +110,10 @@
   };
 
   // ---------- go to scene
+  let pending = null;   // a key press during a transition is kept and played right after it, instead of being lost
   function go(i, dir = 1) {
-    if (i < 0 || i >= N || i === cur || busy) return;
+    if (busy) { if (i >= 0 && i < N && i !== cur) pending = () => go(i, dir); return; }
+    if (i < 0 || i >= N || i === cur) return;
     const prev = scenes[cur], next = scenes[i];
     const tr = (dir > 0 ? next.dataset.transition : (prev && prev.dataset.transition)) || 'fade';
     busy = true;
@@ -123,14 +125,16 @@
     applySteps(next); media(next, true); updateHud(); showBadge(next);
     document.dispatchEvent(new CustomEvent('deck:scene', { detail: { index: i, scene: next, transition: tr, dir } }));
     preload(i + 1); trim(i, prev);
-    setTimeout(() => { if (prev) { prev.classList.remove('is-leaving'); media(prev, false); } busy = false; }, 1100);
+    setTimeout(() => { if (prev) { prev.classList.remove('is-leaving'); media(prev, false); } busy = false; if (pending) { const f = pending; pending = null; f(); } }, 1100);
   }
   function next() {
     const sc = scenes[cur];
+    if (busy) { pending = next; return; }
     if (step < stepsOf(sc)) { step++; applySteps(sc); document.dispatchEvent(new CustomEvent('deck:step', { detail: { scene: sc, step, dir: 1 } })); return; }
     go(cur + 1, 1);
   }
   function prev() {
+    if (busy) { pending = prev; return; }
     const sc = scenes[cur];
     if (step > 0) { step--; applySteps(sc); document.dispatchEvent(new CustomEvent('deck:step', { detail: { scene: sc, step, dir: -1 } })); return; }
     go(cur - 1, -1);
