@@ -94,3 +94,35 @@
   }
   document.addEventListener('deck:scene', e => e.detail.scene.querySelectorAll('canvas.motes').forEach(run));
 })();
+
+/* Drifting sand (canvas.sand): grains blown across the ground, thicker near the bottom, with soft gusts. */
+(() => {
+  const COL = ['#c9a24a', '#e6c779', '#b5803f', '#d9b25e', '#8a6a45'];
+  function run(cv) {
+    const W = cv.width, H = cv.height, ctx = cv.getContext('2d');
+    const mk = () => { const y = H * (0.55 + Math.pow(Math.random(), 0.6) * 0.45);
+      return { x: Math.random() * W, y, vx: 1.2 + Math.random() * 3.2 * (y / H), vy: -0.2 + Math.random() * 0.4, r: 1 + Math.random() * 2.6, a: 0.35 + Math.random() * 0.55, c: COL[(Math.random() * COL.length) | 0], w: Math.random() * 6.28 }; };
+    const P = Array.from({ length: 900 }, mk);
+    const S = Array.from({ length: 14 }, () => ({ x: Math.random() * W, y: H * (0.68 + Math.random() * 0.3), l: 160 + Math.random() * 260, v: 4 + Math.random() * 4, a: 0.05 + Math.random() * 0.08 }));
+    let t = 0;
+    const frame = () => {
+      if (!cv.closest('.scene').classList.contains('is-active')) return;
+      t += 0.016; const gust = 1 + 0.6 * Math.sin(t * 0.7) + 0.3 * Math.sin(t * 2.3);
+      ctx.clearRect(0, 0, W, H);
+      for (const q of S) {                                    // soft sand streaks carried by the wind
+        q.x += q.v * gust; if (q.x - q.l > W) { q.x = -20; q.y = H * (0.68 + Math.random() * 0.3); }
+        const g = ctx.createLinearGradient(q.x - q.l, 0, q.x, 0); g.addColorStop(0, 'rgba(217,178,94,0)'); g.addColorStop(1, `rgba(217,178,94,${q.a})`);
+        ctx.fillStyle = g; ctx.fillRect(q.x - q.l, q.y, q.l, 3 + q.a * 30);
+      }
+      for (const p of P) {
+        p.w += 0.05; p.x += p.vx * gust; p.y += p.vy + Math.sin(p.w) * 0.35;
+        if (p.x > W + 10 || p.y < H * 0.45 || p.y > H + 10) { Object.assign(p, mk()); p.x = -10; }
+        ctx.globalAlpha = p.a; ctx.fillStyle = p.c;
+        ctx.fillRect(p.x, p.y, p.r * (1.6 + gust), p.r);      // stretched a little along the wind
+      }
+      ctx.globalAlpha = 1; requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  }
+  document.addEventListener('deck:scene', e => e.detail.scene.querySelectorAll('canvas.sand').forEach(run));
+})();
