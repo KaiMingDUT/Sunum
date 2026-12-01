@@ -342,3 +342,16 @@ body.show-grid #stage::before { content: ''; position: absolute; inset: 0; z-ind
 .ms { position: absolute; margin: 0; padding: 14px 14px 10px; background: #e9dcc0; box-shadow: 0 30px 60px rgba(0,0,0,.6); }
 .ms img { display: block; height: 470px; width: auto; }
 .ms figcaption { font-size: 22px; color: #5a4632; text-align: center; padding-top: 8px; letter-spacing: .08em; }
+/* thanks page: the whole evolution of 土 */
+.evo { display: flex; align-items: center; gap: 34px; margin-top: 50px; }
+.evo > div { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.evo .g { width: 230px; height: 230px; display: flex; align-items: center; justify-content: center;
+  border: 1px solid rgba(201,162,74,.35); background: rgba(201,162,74,.06); }
+.evo .g img { max-width: 190px; max-height: 190px; }
+.evo .g img.plate { max-width: 226px; max-height: 226px; object-fit: cover; }
+.evo b { font-family: var(--serif); font-size: 40px; color: var(--paper); }
+.evo i { font-style: normal; font-size: 26px; color: var(--gold2); letter-spacing: .2em; }
+.evo em { font-style: normal; font-size: 80px; color: var(--gold); opacity: .7; margin-top: -70px; }
+.evo-line { font-size: 36px; margin-top: 40px; color: var(--paper2); letter-spacing: .08em; }
+.thx { font-family: var(--serif); font-weight: 700; font-size: 150px; margin-top: 40px; color: var(--paper);
+  text-shadow: 0 0 60px rgba(201,162,74,.45); letter-spacing: .08em; }

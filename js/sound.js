@@ -5,7 +5,7 @@
 (() => {
   const A = 'assets/audio/';
   const BED_VOL = 0.24, DUCK = 0.08, CUE_VOL = 0.7, FINALE_VOL = 0.55, ARAB_VOL = 0.42;
-  const V = '?v=12';   // cache-busting: a new version is fetched after every update
+  const V = '?v=13';   // cache-busting: a new version is fetched after every update
   const store = { get(k, d) { try { const v = localStorage.getItem('tu-' + k); return v == null ? d : v === '1'; } catch (e) { return d; } },
                   set(k, v) { try { localStorage.setItem('tu-' + k, v ? '1' : '0'); } catch (e) {} } };
   let musicOn = store.get('music', true), sfxOn = store.get('sfx', true);
@@ -76,12 +76,11 @@
   }
 
   const scenes = () => [...document.querySelectorAll('.scene')];
-  const finaleScene = () => scenes().filter(s => s.dataset.member).pop();
   const lastPage = () => scenes()[scenes().length - 1];
   
   function onScene(sc) {
     if (sc === lastPage() && !sc.dataset.member) { mode = 'end'; stopCues(3); bedTo(0, 3); return; }
-    if (sc === finaleScene()) {                       // finale: bright section rising to the climax
+    if (sc.classList.contains('finale')) {                       // finale: bright section rising to the climax
       if (mode !== 'finale') { const fromArabic = mode === 'arabic'; mode = 'finale'; bedTo(0, 2.5); stopCues(fromArabic ? 3.5 : 1); cue('finale', FINALE_VOL, { music: true, fadeIn: fromArabic ? 3 : 0 }); }
       return;
     }
@@ -100,7 +99,7 @@
     }
   }
   function onStep(sc, step, dir) {
-    if (dir > 0 && sc === finaleScene() && step === 2) cue('gong_real', 0.9);
+    if (dir > 0 && sc.classList.contains('thanks') && step === 1) cue('gong_real', 0.9);
   }
 
   document.addEventListener('deck:start', init);

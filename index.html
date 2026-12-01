@@ -7,7 +7,7 @@
 <link rel="artifact-thumbnail" href="assets/img/thumb.jpg">
 <meta property="og:image" content="assets/img/thumb.jpg">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
-<link rel="stylesheet" href="css/style.css?v=12">
+<link rel="stylesheet" href="css/style.css?v=13">
 </head>
 <body>
 <!-- ✏️ 在这里填写组号、姓名和学号（只改这里，整个演示会自动更新） -->
@@ -506,17 +506,21 @@ window.TU_GROUP = {
 
 <!-- 22 · 我们的阿拉伯文化 — bridge into the Arabic part (Arabic music starts here) -->
 <section class="scene arabic" data-chapter="今" data-member="5" data-transition="ink">
-  <div class="bg kb-in"><img src="assets/img/shibam.jpg" data-mimg="assets/img/m/shibam.jpg" alt="希巴姆古城"></div>
-  <div class="shade" style="background:linear-gradient(90deg,rgba(12,8,4,.92) 0%,rgba(12,8,4,.7) 42%,rgba(12,8,4,.15) 75%)"></div>
+  <div class="bg kb-in"><img src="assets/img/shibam.jpg" data-mimg="assets/img/m/shibam.jpg" alt=""></div>
+  <div class="shade" style="background:linear-gradient(90deg,rgba(12,8,4,.9) 0%,rgba(12,8,4,.72) 50%,rgba(12,8,4,.45) 100%)"></div>
   <div class="layer">
-    <div class="abs kicker rv" style="left:140px;top:250px;--d:.6s">我们的文化 · 阿拉伯</div>
-    <div class="abs h-m rv" style="left:140px;top:305px;--d:1s;width:900px">在阿拉伯文化里，<br>土也<span class="gold">非常重要</span>。</div>
-    <div class="abs ar rv glow" style="left:140px;top:490px;--d:1.6s;font-family:'Aref Ruqaa',var(--arabic);font-weight:700;font-size:150px;color:var(--gold)">التُّراب</div>
-    <div class="abs small rv" style="left:140px;top:770px;--d:2.2s;width:760px;line-height:1.7">希巴姆古城（也门）：五百年前，阿拉伯人用泥土盖起了“沙漠里的高楼”。</div>
-    <figure class="ms rv a-pop" style="right:520px;top:170px;--d:2.6s;transform:rotate(-3deg)"><img src="assets/img/maqamat.jpg" alt=""><figcaption>巴格达的图书馆 · 1237年</figcaption></figure>
-    <figure class="ms rv a-pop" style="right:150px;top:330px;--d:3.2s;transform:rotate(2.5deg)"><img src="assets/img/village.jpg" alt=""><figcaption>阿拉伯村庄 · 1237年</figcaption></figure>
+    <div class="abs kicker rv" style="left:140px;top:330px;--d:.6s">我们的文化 · 阿拉伯</div>
+    <div class="abs h-m rv" style="left:140px;top:385px;--d:1s;width:820px">在阿拉伯文化里，<br>土也<span class="gold">非常重要</span>。</div>
+    <div class="abs center" style="left:960px;width:860px;top:250px;height:560px">
+      <div style="display:flex;align-items:center;justify-content:center;gap:70px">
+        <img class="rv a-scale" src="assets/img/tu_gold.png" alt="土" style="height:300px;--d:1.8s;filter:drop-shadow(0 0 30px rgba(201,162,74,.35))">
+        <span class="rv gold" style="font-size:90px;--d:2.4s;opacity:.8">=</span>
+        <span class="ar rv a-scale glow" style="--d:2.8s;font-family:'Aref Ruqaa',var(--arabic);font-weight:700;font-size:170px;color:var(--gold)">تُراب</span>
+      </div>
+      <div class="h-s rv" style="--d:3.6s;margin-top:40px;font-weight:400">两个文化，同一把土</div>
+    </div>
   </div>
-  <div class="credit">希巴姆古城：Jialiang Gao (CC BY-SA 3.0) · 插图：瓦西提《玛卡梅》，1237年，法国国家图书馆 (公有领域) · Wikimedia Commons</div>
+  <div class="credit">背景：也门希巴姆古城 · Jialiang Gao · Wikimedia Commons (CC BY-SA 3.0)</div>
   <template class="note"><b>第5位 · 约15秒</b> 音乐慢慢换成阿拉伯音乐。说：“在我们阿拉伯文化里，土也非常重要……” 说完按 → 进入诗。</template>
 </section>
 
@@ -540,22 +544,45 @@ window.TU_GROUP = {
 </section>
 
 <!-- 27 · FINALE — the cup of soil -->
-<section class="scene" data-chapter="今" data-member="5" data-transition="iris">
+<section class="scene finale" data-chapter="今" data-member="5" data-transition="iris">
   <div class="bg kb-in"><video data-src="assets/video/v_weiriver.mp4" data-m="assets/video/v_weiriver_720.mp4" poster="assets/img/poster/v_weiriver.jpg" muted loop playsinline preload="none" data-start="8"></video></div>
   <div class="shade dark"></div>
   <div class="layer center">
-    <video src="assets/video/brush_tu.webm" muted playsinline preload="none" style="width:440px;height:440px;margin-bottom:-30px"></video>
+    <video src="assets/video/brush_tu.webm" muted playsinline preload="none" style="width:460px;height:460px;margin-bottom:-30px"></video>
     <div class="h-m rv" style="--d:1.8s">它是生命的开始，也是文明的基础。</div>
-    <div class="chain h-s" style="margin-top:56px">
+    <div class="chain h-s" style="margin-top:70px">
       <span class="rv" data-step="1">没有土地</span><i class="rv" data-step="1" style="--d:.5s">→</i>
       <span class="rv" data-step="1" style="--d:.8s">没有粮食</span><i class="rv" data-step="1" style="--d:1.3s">→</i>
       <span class="rv" data-step="1" style="--d:1.6s">没有生命</span><i class="rv" data-step="1" style="--d:2.1s">→</i>
       <span class="rv gold" data-step="1" style="--d:2.4s">哪来的文明？</span>
     </div>
-    <div class="h-l rv" data-step="2" style="margin-top:56px">谢谢大家！</div>
-    <div class="pinyin rv" data-step="2" style="--d:.6s;margin-top:12px">Xièxie dàjiā</div>
   </div>
-  <template class="note"><b>第5位</b> 举起土杯：“最后，请大家看看我手里的这杯土……” → 按 → “没有土地，就没有粮食……哪来的文明？” → 按 → “谢谢大家！”（锣声）</template>
+  <template class="note"><b>第5位</b> 举起土杯：“最后，请大家看看我手里的这杯土……” → 按 → “没有土地，就没有粮食……哪来的文明？” → 按 → 下一页。</template>
+</section>
+
+<!-- 28 · 谢谢大家 — the whole journey of 土 as a summary -->
+<section class="scene finale thanks" data-chapter="今" data-member="5" data-transition="zoom">
+  <div class="bg"><video data-src="assets/video/dust.mp4" data-m="assets/video/dust_720.mp4" poster="assets/img/poster/dust.jpg" muted loop playsinline></video></div>
+  <div class="shade darker"></div>
+  <div class="layer center">
+    <div class="kicker rv" style="--d:.2s">一个字 · 三千年</div>
+    <div class="evo">
+      <div class="rv a-pop" style="--d:.6s"><div class="g"><img src="assets/glyph/jgw_gold.png" alt="甲骨文"></div><b>甲骨文</b><i>商</i></div>
+      <em class="rv" style="--d:1.0s">›</em>
+      <div class="rv a-pop" style="--d:1.2s"><div class="g"><img src="assets/glyph/jw_gold.png" alt="金文"></div><b>金文</b><i>周</i></div>
+      <em class="rv" style="--d:1.6s">›</em>
+      <div class="rv a-pop" style="--d:1.8s"><div class="g"><img src="assets/glyph/xz_gold.png" alt="小篆"></div><b>小篆</b><i>秦</i></div>
+      <em class="rv" style="--d:2.2s">›</em>
+      <div class="rv a-pop" style="--d:2.4s"><div class="g"><img class="plate" src="assets/img/book_lishu.jpg" alt="隶书"></div><b>隶书</b><i>汉</i></div>
+      <em class="rv" style="--d:2.8s">›</em>
+      <div class="rv a-pop" style="--d:3.0s"><div class="g"><img src="assets/img/tu_gold.png" alt="楷书"></div><b>楷书</b><i>今天</i></div>
+    </div>
+    <div class="evo-line rv" style="--d:3.4s"><span class="gold">图画</span> → <span class="gold">笔画</span>　·　<span class="gold">复杂</span> → <span class="gold">简单</span></div>
+    <div class="thx rv a-scale" data-step="1">谢谢大家！</div>
+    <div class="pinyin rv" data-step="1" style="--d:.6s">Xièxie dàjiā</div>
+  </div>
+  <div class="credit">甲骨文、金文、小篆：《汉字文化》第152页 · 隶书：教材插图 东汉《西峡颂》</div>
+  <template class="note"><b>第5位</b> 字形自己一个一个出来（约4秒）。然后按 → “谢谢大家！”（锣声）</template>
 </section>
 
 <!-- 30 · 最后一页：教材页码 · 资料来源 · 成员分工 -->
@@ -642,7 +669,7 @@ window.TU_GROUP = {
 </div>
 <div id="notes"></div>
 <div id="rotate">↻ 横屏观看效果最好 · أدِر الجوال أفقيًا</div>
-<script src="js/deck.js?v=12"></script>
-<script src="js/sound.js?v=12"></script>
+<script src="js/deck.js?v=13"></script>
+<script src="js/sound.js?v=13"></script>
 </body>
 </html>
