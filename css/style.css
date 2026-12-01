@@ -421,3 +421,14 @@ body.show-grid #stage::before { content: ''; position: absolute; inset: 0; z-ind
 .poem2 .verse > span { flex: 1 1 0; text-align: center; white-space: nowrap; padding: 6px 0; }
 /* ink reveal without cutting off vowel marks above/below the line */
 @keyframes ink-rtl { from { clip-path: inset(-60% -4% -60% 100%); opacity: .2; } to { clip-path: inset(-60% -4% -60% -4%); opacity: 1; } }
+/* poem with Chinese under each hemistich + Arabic header */
+.poem2.with-zh { padding: 34px 60px; margin-top: 26px; }
+.poem2.with-zh .verse { align-items: flex-start; }
+.poem2.with-zh .verse + .verse { margin-top: 18px; border-top: 1px solid rgba(201,162,74,.18); padding-top: 18px; }
+.poem2.with-zh .verse > span { display: flex; flex-direction: column; align-items: center; line-height: 1.9; }
+.poem2.with-zh b { font-weight: 700; }
+.poem2.with-zh em { direction: ltr; font-style: normal; font-family: var(--serif); font-size: 29px; line-height: 1.4; color: var(--paper2); text-shadow: none; margin-top: 2px; white-space: nowrap; }
+.ar-letters { direction: rtl; font-family: 'Scheherazade New', var(--arabic); font-weight: 700; font-size: 40px; letter-spacing: .5em; color: var(--gold); opacity: .3; white-space: nowrap; }
+.scene.is-active .ar-letters.rv { animation: rv-fade-30 2s ease .1s both; }
+@keyframes rv-fade-30 { from { opacity: 0; } to { opacity: .3; } }
+.ar-title { font-family: 'Scheherazade New', var(--arabic); font-weight: 700; font-size: 84px; line-height: 1.5; color: var(--gold); text-shadow: 0 0 40px rgba(201,162,74,.35); margin-top: 6px; }
