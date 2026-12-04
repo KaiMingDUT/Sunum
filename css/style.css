@@ -441,3 +441,15 @@ body.show-grid #stage::before { content: ''; position: absolute; inset: 0; z-ind
 /* smoother slide changes: animate on the compositor */
 .scene.is-active, .scene.is-leaving { will-change: opacity, transform; }
 .scene.is-active .bg img, .scene.is-active .bg video { will-change: transform; }
+.strokes { display: flex; justify-content: center; align-items: baseline; gap: 14px; margin-top: 18px; font-family: var(--serif); }
+.strokes span { font-size: 54px; color: var(--gold); font-weight: 700; }
+.strokes i { font-style: normal; font-size: 26px; color: var(--paper2); margin-right: 18px; }
+.words2 { display: flex; flex-direction: column; gap: 22px; margin-top: 24px; }
+.words2 > div { display: flex; align-items: baseline; gap: 22px; padding: 18px 26px; background: rgba(11,8,6,.55); border-left: 3px solid var(--gold); }
+.words2 b { font-family: var(--serif); font-size: 56px; color: var(--paper); }
+.words2 i { font-family: var(--latin); font-size: 30px; color: var(--gold2); }
+.words2 span { font-size: 32px; color: var(--paper2); }
+.why-list { display: flex; flex-direction: column; gap: 26px; margin-top: 50px; }
+.why-list > div { border-left: 3px solid rgba(201,162,74,.6); padding-left: 24px; text-shadow: 0 3px 18px rgba(0,0,0,.8); }
+.why-list b { display: block; font-family: var(--serif); font-size: 44px; color: var(--paper); }
+.why-list span { font-size: 30px; color: var(--gold2); }
