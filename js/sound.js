@@ -4,18 +4,18 @@
    Listens to deck events (deck:start, deck:scene, deck:step). M = music on/off, S = cues on/off. */
 (() => {
   const A = 'assets/audio/';
-  let arabH = null, finH = null;
+  let arabH = null, finH = null, openPlayed = false;
   const ARAB_POEM = 0.14, ARAB_LOW = 0.10, FIN_LOW = 0.04, PIANO_VOL = 0.22;
-  const BED_VOL = 0.13, BED_LOW = 0, DUCK = 0.04, CUE_VOL = 0.22, FINALE_VOL = 0.09, THANKS_VOL = 0.2, ARAB_VOL = 0.14, END_VOL = 0.2;
+  const BED_VOL = 0.05, BED_LOW = 0.05, DUCK = 0.02, CUE_VOL = 0.24, OPEN_VOL = 0.26, FINALE_VOL = 0.09, THANKS_VOL = 0.2, ARAB_VOL = 0.14, END_VOL = 0.2;
   // music is loud only on a member's opening card (and the Arabic poem); under speech it stays low   // levels matched by loudness (LUFS)
-  const V = '?v=44';   // cache-busting: a new version is fetched after every update
+  const V = '?v=45';   // cache-busting: a new version is fetched after every update
   const store = { get(k, d) { try { const v = localStorage.getItem('tu-' + k); return v == null ? d : v === '1'; } catch (e) { return d; } },
                   set(k, v) { try { localStorage.setItem('tu-' + k, v ? '1' : '0'); } catch (e) {} } };
   let musicOn = store.get('music', true), sfxOn = store.get('sfx', true);
   const httpOK = /^https?:$/.test(location.protocol);   // file:// cannot fetch/decode → plain <audio> fallback
   let ctx = null, master, bedGain, cueGain, started = false, bedSrc = null, mode = 'bed', chapterCount = 0;
   const buf = {}, raw = {}, el = {};
-  const FILES = ['bed', 'sting_a', 'sting_b', 'gong_real', 'arabic', 'arabic_finale', 'ending', 'whoosh', 'impact', 'boom'];
+  const FILES = ['bed', 'opening', 'sting_a', 'sting_b', 'gong_real', 'arabic', 'arabic_finale', 'ending', 'whoosh', 'impact', 'boom'];
   window.__sfxLog = [];
   window.__snd = () => ({ ctx: ctx && ctx.state, bedPlaying: !!bedSrc, bedVol: bedGain ? +bedGain.gain.value.toFixed(2) : (el.bed ? el.bed.volume : 0), mode, decoded: Object.keys(buf) });
   if (httpOK && window.fetch) FILES.forEach(n => { raw[n] = fetch(A + n + '.m4a' + V).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }); });
@@ -53,7 +53,7 @@
     if (bedBuf()) {
       if (!buf.bed || bedSrc) { if (bedSrc) ramp(bedGain, bedTarget(), 2); return; }
       bedSrc = ctx.createBufferSource(); bedSrc.buffer = buf.bed; bedSrc.loop = true;
-      bedSrc.loopStart = 12; bedSrc.loopEnd = Math.min(52, buf.bed.duration);
+      bedSrc.loopStart = 0; bedSrc.loopEnd = buf.bed.duration;   // soft ambient loop
       bedSrc.connect(bedGain); bedSrc.start(0, offset || 0); ramp(bedGain, bedTarget(), 2.5);
     } else if (el.bed) { const p = el.bed.play(); if (p) p.catch(() => {}); elFade(el.bed, bedTarget(), 2.5); }
   }
@@ -124,9 +124,12 @@
       if (musicOn || sfxOn) {
         bedTo(DUCK, 0.6);
         cue(chapterCount % 2 ? 'sting_a' : 'sting_b', CUE_VOL, { music: false });
-        setTimeout(() => { if (mode === 'bed' && musicOn && cur === sc) bedTo(BED_VOL, 2); }, 5000);
+        setTimeout(() => { if (mode === 'bed' && musicOn) bedTo(BED_LOW, 3); }, 9000);
       }
-    } else if (musicOn) bedTo(sc === scenes()[0] ? BED_VOL : BED_LOW, 2);   // under the speaker: low
+    } else if (musicOn) {
+      if (sc === scenes()[0] && !openPlayed) { openPlayed = true; bedTo(DUCK, 0.5); cue('opening', OPEN_VOL, { music: true }); setTimeout(() => { if (mode === 'bed' && musicOn) bedTo(BED_LOW, 3); }, 24000); }
+      else bedTo(BED_LOW, 2);   // under the speaker: very soft
+    }
   }
 
   function onStep(sc, step, dir) {

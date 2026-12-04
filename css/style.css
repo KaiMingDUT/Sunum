@@ -454,3 +454,4 @@ body.show-grid #stage::before { content: ''; position: absolute; inset: 0; z-ind
 .why-list b { display: block; font-family: var(--serif); font-size: 44px; color: var(--paper); }
 .why-list span { font-size: 30px; color: var(--gold2); }
 .roles small { white-space: nowrap; }
+.cloud span, .scene [data-step] .h-xl, .scene [data-step] .body, .scene [data-step] .pinyin { text-shadow: 0 4px 28px rgba(0,0,0,.9), 0 0 2px rgba(0,0,0,.6); }
