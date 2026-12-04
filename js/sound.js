@@ -6,16 +6,16 @@
   const A = 'assets/audio/';
   let arabH = null, finH = null, openPlayed = false;
   const ARAB_POEM = 0.14, ARAB_LOW = 0.10, FIN_LOW = 0.04, PIANO_VOL = 0.22;
-  const BED_VOL = 0.05, BED_LOW = 0.05, DUCK = 0.02, CUE_VOL = 0.24, OPEN_VOL = 0.26, FINALE_VOL = 0.09, THANKS_VOL = 0.2, ARAB_VOL = 0.14, END_VOL = 0.2;
+  const BED_VOL = 0.06, BED_LOW = 0.06, DUCK = 0.015, CUE_VOL = 0.3, OPEN_VOL = 0.32, FINALE_VOL = 0.12, THANKS_VOL = 0.2, ARAB_VOL = 0.14, END_VOL = 0.34;
   // music is loud only on a member's opening card (and the Arabic poem); under speech it stays low   // levels matched by loudness (LUFS)
-  const V = '?v=45';   // cache-busting: a new version is fetched after every update
+  const V = '?v=46';   // cache-busting: a new version is fetched after every update
   const store = { get(k, d) { try { const v = localStorage.getItem('tu-' + k); return v == null ? d : v === '1'; } catch (e) { return d; } },
                   set(k, v) { try { localStorage.setItem('tu-' + k, v ? '1' : '0'); } catch (e) {} } };
   let musicOn = store.get('music', true), sfxOn = store.get('sfx', true);
   const httpOK = /^https?:$/.test(location.protocol);   // file:// cannot fetch/decode → plain <audio> fallback
   let ctx = null, master, bedGain, cueGain, started = false, bedSrc = null, mode = 'bed', chapterCount = 0;
   const buf = {}, raw = {}, el = {};
-  const FILES = ['bed', 'opening', 'sting_a', 'sting_b', 'gong_real', 'arabic', 'arabic_finale', 'ending', 'whoosh', 'impact', 'boom'];
+  const FILES = ['bed', 'opening', 'sting_a', 'sting_b', 'sting_c', 'sting_d', 'gong_real', 'arabic', 'rise', 'ending', 'whoosh', 'impact', 'boom'];
   window.__sfxLog = [];
   window.__snd = () => ({ ctx: ctx && ctx.state, bedPlaying: !!bedSrc, bedVol: bedGain ? +bedGain.gain.value.toFixed(2) : (el.bed ? el.bed.volume : 0), mode, decoded: Object.keys(buf) });
   if (httpOK && window.fetch) FILES.forEach(n => { raw[n] = fetch(A + n + '.m4a' + V).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }); });
@@ -53,7 +53,7 @@
     if (bedBuf()) {
       if (!buf.bed || bedSrc) { if (bedSrc) ramp(bedGain, bedTarget(), 2); return; }
       bedSrc = ctx.createBufferSource(); bedSrc.buffer = buf.bed; bedSrc.loop = true;
-      bedSrc.loopStart = 0; bedSrc.loopEnd = buf.bed.duration;   // soft ambient loop
+      bedSrc.loopStart = 12; bedSrc.loopEnd = Math.min(52, buf.bed.duration);   // the group's Chinese track, calm loop
       bedSrc.connect(bedGain); bedSrc.start(0, offset || 0); ramp(bedGain, bedTarget(), 2.5);
     } else if (el.bed) { const p = el.bed.play(); if (p) p.catch(() => {}); elFade(el.bed, bedTarget(), 2.5); }
   }
@@ -108,7 +108,7 @@
     if (sc === lastPage() && !sc.dataset.member) { mode = 'end'; stopCues(3); bedTo(0, 3); return; }
     if (sc.classList.contains('thanks')) { if (mode !== 'thanks') { mode = 'thanks'; stopCues(2.5); cue('ending', END_VOL, { music: true, fadeIn: 2.5 }); } return; }      // soft ending music for 谢谢大家
     if (sc.classList.contains('finale')) {                       // finale: Arabic climax, kept low under the closing words
-      if (mode !== 'finale') { const was = mode; mode = 'finale'; bedTo(0, 2.5); stopCues(was === 'arabic' ? 3.5 : 1); finH = cue('arabic_finale', FINALE_VOL, { music: true, fadeIn: 2.5 }); }
+      if (mode !== 'finale') { const was = mode; mode = 'finale'; bedTo(0, 2.5); stopCues(was === 'arabic' ? 3.5 : 1); finH = cue('rise', FINALE_VOL, { music: true, fadeIn: 2.5 }); }
       else hTo(finH, FINALE_VOL, 1.5);
       return;
     }
@@ -123,11 +123,11 @@
       chapterCount++;
       if (musicOn || sfxOn) {
         bedTo(DUCK, 0.6);
-        cue(chapterCount % 2 ? 'sting_a' : 'sting_b', CUE_VOL, { music: false });
-        setTimeout(() => { if (mode === 'bed' && musicOn) bedTo(BED_LOW, 3); }, 9000);
+        cue(['sting_a', 'sting_b', 'sting_c', 'sting_d'][(chapterCount - 1) % 4], CUE_VOL, { music: false });
+        setTimeout(() => { if (mode === 'bed' && musicOn) bedTo(BED_LOW, 2.5); }, 6000);
       }
     } else if (musicOn) {
-      if (sc === scenes()[0] && !openPlayed) { openPlayed = true; bedTo(DUCK, 0.5); cue('opening', OPEN_VOL, { music: true }); setTimeout(() => { if (mode === 'bed' && musicOn) bedTo(BED_LOW, 3); }, 24000); }
+      if (sc === scenes()[0] && !openPlayed) { openPlayed = true; bedTo(DUCK, 0.5); cue('opening', OPEN_VOL, { music: true }); setTimeout(() => { if (mode === 'bed' && musicOn) bedTo(BED_LOW, 3); }, 11000); }
       else bedTo(BED_LOW, 2);   // under the speaker: very soft
     }
   }
