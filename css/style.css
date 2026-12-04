@@ -460,3 +460,10 @@ body.show-grid #stage::before { content: ''; position: absolute; inset: 0; z-ind
 @keyframes kb-in { from { transform: translate3d(0,0,0) scale(1.02); } to { transform: translate3d(0,0,0) scale(1.12); } }
 @keyframes kb-up { from { transform: translate3d(0,2%,0) scale(1.12); } to { transform: translate3d(0,-2%,0) scale(1.12); } }
 @keyframes kb-left { from { transform: translate3d(2%,0,0) scale(1.1); } to { transform: translate3d(-2%,0,0) scale(1.1); } }
+.thx-names { display: flex; justify-content: center; align-items: flex-end; gap: 46px; margin-top: 40px; text-shadow: 0 3px 16px rgba(0,0,0,.9); }
+.thx-names div { display: flex; flex-direction: column; align-items: center; }
+.thx-names b { font-family: var(--serif); font-size: 38px; color: var(--paper); }
+.thx-names i { font-style: normal; font-family: var(--latin); font-size: 20px; color: var(--gold2); letter-spacing: .05em; }
+.thx-names .me b { font-size: 50px; color: var(--gold); }
+.thx-names .me i { font-size: 24px; }
+.thx-names { background: linear-gradient(90deg,transparent,rgba(11,8,6,.65) 20%,rgba(11,8,6,.65) 80%,transparent); padding: 14px 0 18px; margin-top: 0; }
