@@ -9,7 +9,7 @@
   const BED_VOL = 0.22, BED_LOW = 0.06, DUCK = 0.06, CUE_VOL = 0.3, FINALE_VOL = 0.12, THANKS_VOL = 0.2, ARAB_VOL = 0.14, END_VOL = 0.3;
   // one continuous Chinese track: it simply gets louder on the title and each member's card, softer under speech
   // music is loud only on a member's opening card (and the Arabic poem); under speech it stays low   // levels matched by loudness (LUFS)
-  const V = '?v=48';   // cache-busting: a new version is fetched after every update
+  const V = '?v=49';   // cache-busting: a new version is fetched after every update
   const store = { get(k, d) { try { const v = localStorage.getItem('tu-' + k); return v == null ? d : v === '1'; } catch (e) { return d; } },
                   set(k, v) { try { localStorage.setItem('tu-' + k, v ? '1' : '0'); } catch (e) {} } };
   let musicOn = store.get('music', true), sfxOn = store.get('sfx', true);
