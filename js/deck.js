@@ -110,6 +110,21 @@
   };
 
   // ---------- go to scene
+  // members 1–4 (and title/last page): one press shows the whole slide — its steps play by themselves
+  const isAuto = sc => sc.dataset.member !== '5';
+  function autoSteps(sc, i, dir) {
+    const n = stepsOf(sc); if (!n || !isAuto(sc) || dir < 0) return;
+    step = n;   // the next press goes straight to the next slide
+    const gap = +(sc.dataset.autoGap || 2.6) * 1000;
+    sc.querySelectorAll('[data-step]').forEach(e => e.classList.remove('on'));
+    sc.querySelectorAll('[data-until]').forEach(e => e.classList.remove('off'));
+    for (let k = 1; k <= n; k++) setTimeout(() => {
+      if (cur !== i) return;
+      sc.querySelectorAll('[data-step]').forEach(e => { if (+e.dataset.step <= k) e.classList.add('on'); });
+      sc.querySelectorAll('[data-until]').forEach(e => { if (k >= +e.dataset.until) e.classList.add('off'); });
+      document.dispatchEvent(new CustomEvent('deck:step', { detail: { scene: sc, step: k, dir: 1 } }));
+    }, gap * k);
+  }
   let pending = null;   // a key press during a transition is kept and played right after it, instead of being lost
   function go(i, dir = 1) {
     if (busy) { if (i >= 0 && i < N && i !== cur) pending = () => go(i, dir); return; }
@@ -123,6 +138,7 @@
     next.classList.add('is-active'); prepScene(next);
     cur = i; step = dir > 0 ? 0 : stepsOf(next);
     applySteps(next); media(next, true); updateHud(); showBadge(next);
+    autoSteps(next, i, dir);
     document.dispatchEvent(new CustomEvent('deck:scene', { detail: { index: i, scene: next, transition: tr, dir } }));
     preload(i + 1); trim(i, prev);
     setTimeout(() => { if (prev) { prev.classList.remove('is-leaving'); media(prev, false); } busy = false; if (pending) { const f = pending; pending = null; f(); } }, 1100);
