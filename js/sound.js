@@ -6,16 +6,17 @@
   const A = 'assets/audio/';
   let arabH = null, finH = null, openPlayed = false;
   const ARAB_POEM = 0.14, ARAB_LOW = 0.10, FIN_LOW = 0.04, PIANO_VOL = 0.22;
-  const BED_VOL = 0.06, BED_LOW = 0.06, DUCK = 0.015, CUE_VOL = 0.3, OPEN_VOL = 0.32, FINALE_VOL = 0.12, THANKS_VOL = 0.2, ARAB_VOL = 0.14, END_VOL = 0.34;
+  const BED_VOL = 0.22, BED_LOW = 0.06, DUCK = 0.06, CUE_VOL = 0.3, FINALE_VOL = 0.12, THANKS_VOL = 0.2, ARAB_VOL = 0.14, END_VOL = 0.3;
+  // one continuous Chinese track: it simply gets louder on the title and each member's card, softer under speech
   // music is loud only on a member's opening card (and the Arabic poem); under speech it stays low   // levels matched by loudness (LUFS)
-  const V = '?v=46';   // cache-busting: a new version is fetched after every update
+  const V = '?v=47';   // cache-busting: a new version is fetched after every update
   const store = { get(k, d) { try { const v = localStorage.getItem('tu-' + k); return v == null ? d : v === '1'; } catch (e) { return d; } },
                   set(k, v) { try { localStorage.setItem('tu-' + k, v ? '1' : '0'); } catch (e) {} } };
   let musicOn = store.get('music', true), sfxOn = store.get('sfx', true);
   const httpOK = /^https?:$/.test(location.protocol);   // file:// cannot fetch/decode → plain <audio> fallback
   let ctx = null, master, bedGain, cueGain, started = false, bedSrc = null, mode = 'bed', chapterCount = 0;
   const buf = {}, raw = {}, el = {};
-  const FILES = ['bed', 'opening', 'sting_a', 'sting_b', 'sting_c', 'sting_d', 'gong_real', 'arabic', 'rise', 'ending', 'whoosh', 'impact', 'boom'];
+  const FILES = ['bed', 'gong_real', 'arabic', 'rise', 'ending', 'whoosh', 'impact', 'boom'];
   window.__sfxLog = [];
   window.__snd = () => ({ ctx: ctx && ctx.state, bedPlaying: !!bedSrc, bedVol: bedGain ? +bedGain.gain.value.toFixed(2) : (el.bed ? el.bed.volume : 0), mode, decoded: Object.keys(buf) });
   if (httpOK && window.fetch) FILES.forEach(n => { raw[n] = fetch(A + n + '.m4a' + V).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }); });
@@ -119,17 +120,9 @@
       return;
     }
     if (mode !== 'bed') { const was = mode; mode = 'bed'; stopCues(was === 'arabic' ? 3 : 1.5); if (musicOn) { if (bedBuf() && !bedSrc) startBed(12); else if (!bedBuf()) startBed(); } }
-    if (sc.classList.contains('chapter')) {             // a member starts: the song comes up with the card
-      chapterCount++;
-      if (musicOn || sfxOn) {
-        bedTo(DUCK, 0.6);
-        cue(['sting_a', 'sting_b', 'sting_c', 'sting_d'][(chapterCount - 1) % 4], CUE_VOL, { music: false });
-        setTimeout(() => { if (mode === 'bed' && musicOn) bedTo(BED_LOW, 2.5); }, 6000);
-      }
-    } else if (musicOn) {
-      if (sc === scenes()[0] && !openPlayed) { openPlayed = true; bedTo(DUCK, 0.5); cue('opening', OPEN_VOL, { music: true }); setTimeout(() => { if (mode === 'bed' && musicOn) bedTo(BED_LOW, 3); }, 11000); }
-      else bedTo(BED_LOW, 2);   // under the speaker: very soft
-    }
+    if (!musicOn) return;
+    const loud = sc.classList.contains('chapter') || sc === scenes()[0];
+    bedTo(loud ? BED_VOL : BED_LOW, loud ? 1.5 : 2.5);   // no extra cues: same music, only the level changes
   }
 
   function onStep(sc, step, dir) {
