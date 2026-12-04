@@ -455,3 +455,8 @@ body.show-grid #stage::before { content: ''; position: absolute; inset: 0; z-ind
 .why-list span { font-size: 30px; color: var(--gold2); }
 .roles small { white-space: nowrap; }
 .cloud span, .scene [data-step] .h-xl, .scene [data-step] .body, .scene [data-step] .pinyin { text-shadow: 0 4px 28px rgba(0,0,0,.9), 0 0 2px rgba(0,0,0,.6); }
+/* smoother Ken Burns: compositor-only, no subpixel shimmer */
+.bg img, .bg video { transform: translate3d(0,0,0); backface-visibility: hidden; will-change: transform; }
+@keyframes kb-in { from { transform: translate3d(0,0,0) scale(1.02); } to { transform: translate3d(0,0,0) scale(1.12); } }
+@keyframes kb-up { from { transform: translate3d(0,2%,0) scale(1.12); } to { transform: translate3d(0,-2%,0) scale(1.12); } }
+@keyframes kb-left { from { transform: translate3d(2%,0,0) scale(1.1); } to { transform: translate3d(-2%,0,0) scale(1.1); } }
