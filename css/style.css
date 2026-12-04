@@ -453,3 +453,4 @@ body.show-grid #stage::before { content: ''; position: absolute; inset: 0; z-ind
 .why-list > div { border-left: 3px solid rgba(201,162,74,.6); padding-left: 24px; text-shadow: 0 3px 18px rgba(0,0,0,.8); }
 .why-list b { display: block; font-family: var(--serif); font-size: 44px; color: var(--paper); }
 .why-list span { font-size: 30px; color: var(--gold2); }
+.roles small { white-space: nowrap; }

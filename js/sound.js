@@ -8,7 +8,7 @@
   const ARAB_POEM = 0.30, ARAB_LOW = 0.12, FIN_LOW = 0.07, PIANO_VOL = 0.22;
   const BED_VOL = 0.24, BED_LOW = 0.07, DUCK = 0.08, CUE_VOL = 0.45, FINALE_VOL = 0.2, THANKS_VOL = 0.4, ARAB_VOL = 0.36;
   // music is loud only on a member's opening card (and the Arabic poem); under speech it stays low   // levels matched by loudness (LUFS)
-  const V = '?v=40';   // cache-busting: a new version is fetched after every update
+  const V = '?v=41';   // cache-busting: a new version is fetched after every update
   const store = { get(k, d) { try { const v = localStorage.getItem('tu-' + k); return v == null ? d : v === '1'; } catch (e) { return d; } },
                   set(k, v) { try { localStorage.setItem('tu-' + k, v ? '1' : '0'); } catch (e) {} } };
   let musicOn = store.get('music', true), sfxOn = store.get('sfx', true);
