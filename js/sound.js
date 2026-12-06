@@ -6,10 +6,10 @@
   const A = 'assets/audio/';
   let arabH = null, finH = null, openPlayed = false;
   const ARAB_POEM = 0.14, ARAB_LOW = 0.10, FIN_LOW = 0.04, PIANO_VOL = 0.22;
-  const BED_VOL = 0.22, BED_LOW = 0.06, DUCK = 0.06, CUE_VOL = 0.3, FINALE_VOL = 0.16, FIN_PEAK = 0.27, THANKS_VOL = 0.2, ARAB_VOL = 0.14, END_VOL = 0.22;
+  const BED_VOL = 0.22, BED_LOW = 0.06, DUCK = 0.06, CUE_VOL = 0.3, FINALE_VOL = 0.16, FIN_PEAK = 0.27, THANKS_VOL = 0.2, ARAB_VOL = 0.14, ARAB_CARD = 0.24, BED_CARD5 = 0.28, END_VOL = 0.22;
   // one continuous Chinese track: it simply gets louder on the title and each member's card, softer under speech
   // music is loud only on a member's opening card (and the Arabic poem); under speech it stays low   // levels matched by loudness (LUFS)
-  const V = '?v=53';   // cache-busting: a new version is fetched after every update
+  const V = '?v=54';   // cache-busting: a new version is fetched after every update
   const store = { get(k, d) { try { const v = localStorage.getItem('tu-' + k); return v == null ? d : v === '1'; } catch (e) { return d; } },
                   set(k, v) { try { localStorage.setItem('tu-' + k, v ? '1' : '0'); } catch (e) {} } };
   let musicOn = store.get('music', true), sfxOn = store.get('sfx', true);
@@ -114,7 +114,7 @@
       return;
     }
     if (sc.classList.contains('arabic')) {   // Arabic culture, poem and meaning: soft Arabic music
-      const v = sc.classList.contains('poem-scene') ? ARAB_POEM : ARAB_LOW;
+      const v = sc.classList.contains('poem-scene') ? ARAB_POEM : (sc.classList.contains('arabic-card') ? ARAB_CARD : ARAB_LOW);
       if (mode === 'arabic') { arabTo(v, 2.5); return; }
       mode = 'arabic'; bedTo(0, 3); stopCues(2); arabH = cue('arabic', v, { music: true, loop: [8, 70], fadeIn: 3, offset: 3 });
       return;
@@ -122,7 +122,7 @@
     if (mode !== 'bed') { const was = mode; mode = 'bed'; stopCues(was === 'arabic' ? 3 : 1.5); if (musicOn) { if (bedBuf() && !bedSrc) startBed(12); else if (!bedBuf()) startBed(); } }
     if (!musicOn) return;
     const loud = sc.classList.contains('chapter') || sc === scenes()[0];
-    bedTo(loud ? BED_VOL : BED_LOW, loud ? 1.5 : 2.5);   // no extra cues: same music, only the level changes
+    bedTo(loud ? (sc.dataset.member === '5' ? BED_CARD5 : BED_VOL) : BED_LOW, loud ? 1.5 : 2.5);   // no extra cues: same music, only the level changes
   }
 
   function onStep(sc, step, dir) {
