@@ -467,3 +467,6 @@ body.show-grid #stage::before { content: ''; position: absolute; inset: 0; z-ind
 .thx-names .me b { font-size: 50px; color: var(--gold); }
 .thx-names .me i { font-size: 24px; }
 .thx-names { background: linear-gradient(90deg,transparent,rgba(11,8,6,.65) 20%,rgba(11,8,6,.65) 80%,transparent); padding: 14px 0 18px; margin-top: 0; }
+/* speaker's memory cue: first words of the next line, small and discreet */
+.cue { position: absolute; left: 60px; bottom: 34px; z-index: 30; font-family: var(--serif); font-size: 30px; color: rgba(243,234,216,.6); letter-spacing: .06em; text-shadow: 0 2px 10px rgba(0,0,0,.8); pointer-events: none; }
+.cue[data-step]:not(.on), .cue[data-until].off { opacity: 0; }
