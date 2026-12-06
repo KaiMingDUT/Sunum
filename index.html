@@ -7,7 +7,7 @@
 <link rel="artifact-thumbnail" href="assets/img/thumb.jpg">
 <meta property="og:image" content="assets/img/thumb.jpg">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
-<link rel="stylesheet" href="css/style.css?v=55">
+<link rel="stylesheet" href="css/style.css?v=56">
 </head>
 <body>
 <!-- ✏️ 在这里填写组号、姓名和学号（只改这里，整个演示会自动更新） -->
@@ -503,7 +503,7 @@ window.TU_GROUP = {
       <div class="body rv" style="--d:1.00s;margin-top:10px">自己的家乡 · 里面就有 “<span class="gold">土</span>” 字</div>
     </div>
   </div>
-  <div class="cue" data-until="1">在现代汉语中……</div><div class="cue" data-step="1">其中有一个词叫“故土”……</div>
+  <div class="cue" data-until="1">前面的同学介绍了……</div><div class="cue" data-step="1">其中有一个词叫“故土”……</div>
   <template class="note"><b>第5位 · 约20秒</b> 带“土”的词会一个一个飞进来。“……还有哪些词语带有‘土’字呢？” → 按 → “其中有一个词叫‘故土’……”</template>
 </section>
 
@@ -587,26 +587,22 @@ window.TU_GROUP = {
   <template class="note"><b>第5位 · 约15秒</b> 三句话一句一句自己出来（每三秒一句）。“这首诗告诉我们，土不仅是生命的开始……”</template>
 </section>
 
-<!-- 27 · FINALE — a hand holding earth: the real end of the presentation -->
+<!-- 27 · FINALE — the closing sentence appears whole, in one press -->
 <section class="scene finale" data-chapter="今" data-member="5" data-transition="fade">
   <div class="bg kb-in"><img src="assets/img/m5/emperor.jpg" alt=""></div>
-  <div class="shade" style="background:linear-gradient(90deg,rgba(10,7,4,.88) 0%,rgba(10,7,4,.7) 30%,rgba(10,7,4,.15) 52%,rgba(10,7,4,0) 100%)"></div>
+  <div class="shade" style="background:linear-gradient(90deg,rgba(10,7,4,.9) 0%,rgba(10,7,4,.72) 32%,rgba(10,7,4,.15) 54%,rgba(10,7,4,0) 100%)"></div>
   <canvas class="motes abs" width="1920" height="1080" style="left:0;top:0;width:1920px;height:1080px;pointer-events:none"></canvas>
   <div class="layer">
-    <video class="abs" src="assets/video/brush_tu.webm" muted playsinline preload="none" style="left:150px;top:80px;width:320px;height:320px;filter:saturate(.8) brightness(.9)"></video>
-    <div class="abs h-m rv" style="left:170px;top:400px;--d:2.40s;--t:2.00s;width:900px;line-height:1.45">生命的<span class="gold">开始</span><br>文明的<span class="gold">基础</span></div>
-    <div class="abs chain-col h-s" style="left:170px;top:680px;align-items:flex-start;white-space:nowrap">
-      <div style="display:flex;align-items:center;gap:26px">
-        <span class="rv" data-step="1" style="--anim:slam;--t:0.90s;--d:1.40s">土地</span><i class="rv gold" data-step="1" style="--d:2.40s;font-style:normal">→</i>
-        <span class="rv" data-step="1" style="--anim:slam;--t:0.90s;--d:3.40s">粮食</span><i class="rv gold" data-step="1" style="--d:4.40s;font-style:normal">→</i>
-        <span class="rv" data-step="1" style="--anim:slam;--t:0.90s;--d:5.40s">生命</span><i class="rv gold" data-step="1" style="--d:6.40s;font-style:normal">→</i>
-        <span class="rv gold" data-step="1" style="--anim:slam;--t:1.00s;--d:7.40s">文明？</span>
-      </div>
-      <i data-step="1"><i data-sfx="impact" data-sfx-at="1920"></i><i data-sfx="impact" data-sfx-at="3920"></i><i data-sfx="impact" data-sfx-at="5920"></i><i data-sfx="boom" data-sfx-at="7980"></i><i data-sfx="riser" data-sfx-at="2980"></i></i>
+    <video class="abs" src="assets/video/brush_tu.webm" muted playsinline preload="none" style="left:150px;top:90px;width:320px;height:320px;filter:saturate(.8) brightness(.9)"></video>
+    <div class="abs closing rv" data-step="1" style="left:170px;top:440px;--t:1.6s">
+      <div>没有<b>土地</b>，就没有<b>粮食</b>；</div>
+      <div>没有<b>粮食</b>，就没有<b>生命</b>；</div>
+      <div>没有<b>生命</b>，哪来的<b class="gold">文明</b>？</div>
+      <i><i data-sfx="impact" data-sfx-at="300" data-sfx-vol=".25"></i></i>
     </div>
   </div>
-  <div class="cue">最后：没有土地……</div>
-  <template class="note"><b>第5位</b> 举起土杯：“最后，请大家看看我手里的这杯土……” → 按（音乐变小）→ 三句话一句一句出来：“没有土地……哪来的文明？” → 停两秒 → 按 → 下一页：谢谢大家</template>
+  <div class="cue">没有土地……</div>
+  <template class="note"><b>第5位</b> 停三秒 → 按（整句一起出来，音乐慢慢变大）→ “没有土地，就没有粮食……哪来的文明？” → 停两秒 → 按 → 谢谢大家</template>
 </section>
 
 <!-- 28 · 谢谢大家 — its own page -->
@@ -688,7 +684,7 @@ window.TU_GROUP = {
     <div class="in-bar"><i id="in-fill"></i></div>
     <div class="in-pct" id="in-pct">正在加载 · Loading…</div>
     <button id="in-start" disabled>开始 · Start · ابدأ</button>
-    <div style="margin-top:14px;font-size:14px;opacity:.45;letter-spacing:.2em">版本 v55</div>
+    <div style="margin-top:14px;font-size:14px;opacity:.45;letter-spacing:.2em">版本 v56</div>
     <div class="in-sound"><button data-sound="music" type="button">♪ 音乐 · Music</button><button data-sound="sfx" type="button">✦ 音效 · Effects</button></div>
     <div class="in-hint">→ / 点击：下一步　·　← ：上一步　·　F：全屏　·　M：音乐　·　S：音效　·　N：讲稿</div>
   </div>
@@ -707,9 +703,9 @@ window.TU_GROUP = {
 </div>
 <div id="notes"></div>
 <div id="rotate">↻ 横屏观看效果最好 · أدِر الجوال أفقيًا</div>
-<script src="js/deck.js?v=55"></script>
-<script>if (location.protocol === 'file:') document.write('<script src="js/sfxdata.js?v=55"><\/script>');</script>
-<script src="js/sound.js?v=55"></script>
-<script src="js/fx5.js?v=55"></script>
+<script src="js/deck.js?v=56"></script>
+<script>if (location.protocol === 'file:') document.write('<script src="js/sfxdata.js?v=56"><\/script>');</script>
+<script src="js/sound.js?v=56"></script>
+<script src="js/fx5.js?v=56"></script>
 </body>
 </html>
