@@ -111,7 +111,7 @@
 
   // ---------- go to scene
   // members 1–4 (and title/last page): one press shows the whole slide — its steps play by themselves
-  const isAuto = sc => sc.dataset.member !== '5';
+  const isAuto = sc => sc.dataset.member !== '5' || 'auto' in sc.dataset;
   function autoSteps(sc, i, dir) {
     const n = stepsOf(sc); if (!n || !isAuto(sc) || dir < 0) return;
     step = n;   // the next press goes straight to the next slide
