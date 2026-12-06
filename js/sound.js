@@ -9,7 +9,7 @@
   const BED_VOL = 0.22, BED_LOW = 0.06, DUCK = 0.06, CUE_VOL = 0.3, FINALE_VOL = 0.16, FIN_PEAK = 0.21, THANKS_VOL = 0.2, ARAB_VOL = 0.14, ARAB_CARD = 0.24, BED_CARD5 = 0.28, END_VOL = 0.22;
   // one continuous Chinese track: it simply gets louder on the title and each member's card, softer under speech
   // music is loud only on a member's opening card (and the Arabic poem); under speech it stays low   // levels matched by loudness (LUFS)
-  const V = '?v=59';   // cache-busting: a new version is fetched after every update
+  const V = '?v=60';   // cache-busting: a new version is fetched after every update
   const store = { get(k, d) { try { const v = localStorage.getItem('tu-' + k); return v == null ? d : v === '1'; } catch (e) { return d; } },
                   set(k, v) { try { localStorage.setItem('tu-' + k, v ? '1' : '0'); } catch (e) {} } };
   let musicOn = store.get('music', true), sfxOn = store.get('sfx', true);
@@ -109,7 +109,7 @@
     if (sc === lastPage() && !sc.dataset.member) { mode = 'end'; stopCues(3); bedTo(0, 3); return; }
     if (sc.classList.contains('thanks')) {      // same Arabic music: a last lift, then a clean fade — silent ~3 s after the slide appears
       if (mode !== 'thanks') { mode = 'thanks'; const h = finH || arabH;
-        if (h) { hTo(h, 0.32, 1.2); const id = setTimeout(() => { if (mode === 'thanks') stopCues(1.8); }, 900); timers.push(id); } }
+        if (h) { hTo(h, 0.3, 2.5); const id = setTimeout(() => { if (mode === 'thanks') stopCues(5); }, 4000); timers.push(id); } }
       return; }      // soft ending music for 谢谢大家
     if (sc.classList.contains('finale')) {                       // finale: Arabic climax, kept low under the closing words
       if (mode !== 'finale') { const was = mode; mode = 'finale'; bedTo(0, 2.5); if (was === 'arabic' && arabH) { finH = arabH; hTo(finH, FINALE_VOL, 2); } else { stopCues(1); finH = arabH = cue('arabic', FINALE_VOL, { music: true, loop: [8, 70], fadeIn: 2.5, offset: 3 }); } }
