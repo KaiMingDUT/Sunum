@@ -6,17 +6,17 @@
   const A = 'assets/audio/';
   let arabH = null, finH = null, openPlayed = false;
   const ARAB_POEM = 0.14, ARAB_LOW = 0.10, FIN_LOW = 0.04, PIANO_VOL = 0.22;
-  const BED_VOL = 0.22, BED_LOW = 0.06, DUCK = 0.06, CUE_VOL = 0.3, FINALE_VOL = 0.16, FIN_PEAK = 0.27, THANKS_VOL = 0.2, ARAB_VOL = 0.14, ARAB_CARD = 0.24, BED_CARD5 = 0.28, END_VOL = 0.22;
+  const BED_VOL = 0.22, BED_LOW = 0.06, DUCK = 0.06, CUE_VOL = 0.3, FINALE_VOL = 0.16, FIN_PEAK = 0.21, THANKS_VOL = 0.2, ARAB_VOL = 0.14, ARAB_CARD = 0.24, BED_CARD5 = 0.28, END_VOL = 0.22;
   // one continuous Chinese track: it simply gets louder on the title and each member's card, softer under speech
   // music is loud only on a member's opening card (and the Arabic poem); under speech it stays low   // levels matched by loudness (LUFS)
-  const V = '?v=56';   // cache-busting: a new version is fetched after every update
+  const V = '?v=57';   // cache-busting: a new version is fetched after every update
   const store = { get(k, d) { try { const v = localStorage.getItem('tu-' + k); return v == null ? d : v === '1'; } catch (e) { return d; } },
                   set(k, v) { try { localStorage.setItem('tu-' + k, v ? '1' : '0'); } catch (e) {} } };
   let musicOn = store.get('music', true), sfxOn = store.get('sfx', true);
   const httpOK = /^https?:$/.test(location.protocol);   // file:// cannot fetch/decode → plain <audio> fallback
   let ctx = null, master, bedGain, cueGain, started = false, bedSrc = null, mode = 'bed', chapterCount = 0;
   const buf = {}, raw = {}, el = {};
-  const FILES = ['bed', 'gong_real', 'arabic', 'ending', 'whoosh', 'impact', 'boom', 'riser'];
+  const FILES = ['bed', 'gong_real', 'arabic', 'whoosh', 'impact', 'boom', 'riser'];
   window.__sfxLog = [];
   window.__snd = () => ({ ctx: ctx && ctx.state, bedPlaying: !!bedSrc, bedVol: bedGain ? +bedGain.gain.value.toFixed(2) : (el.bed ? el.bed.volume : 0), mode, decoded: Object.keys(buf) });
   if (httpOK && window.fetch) FILES.forEach(n => { raw[n] = fetch(A + n + '.m4a' + V).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }); });
@@ -107,7 +107,10 @@
   }
   function music(sc) {
     if (sc === lastPage() && !sc.dataset.member) { mode = 'end'; stopCues(3); bedTo(0, 3); return; }
-    if (sc.classList.contains('thanks')) { if (mode !== 'thanks') { mode = 'thanks'; stopCues(2.5); cue('ending', END_VOL, { music: true, fadeIn: 2.5 }); } return; }      // soft ending music for 谢谢大家
+    if (sc.classList.contains('thanks')) {      // the same Arabic music carries on and fades out slowly — no new track
+      if (mode !== 'thanks') { mode = 'thanks'; const h = finH || arabH;
+        if (h) { hTo(h, FIN_PEAK, 1.5); setTimeout(() => { if (mode === 'thanks') stopCues(9); }, 2500); } }
+      return; }      // soft ending music for 谢谢大家
     if (sc.classList.contains('finale')) {                       // finale: Arabic climax, kept low under the closing words
       if (mode !== 'finale') { const was = mode; mode = 'finale'; bedTo(0, 2.5); if (was === 'arabic' && arabH) { finH = arabH; hTo(finH, FINALE_VOL, 2); } else { stopCues(1); finH = arabH = cue('arabic', FINALE_VOL, { music: true, loop: [8, 70], fadeIn: 2.5, offset: 3 }); } }
       else hTo(finH, FINALE_VOL, 1.5);
@@ -128,7 +131,7 @@
   function onStep(sc, step, dir) {
     if (dir > 0) schedule(sc, [...sc.querySelectorAll(`[data-step="${step}"] [data-sfx], [data-step="${step}"][data-sfx]`)]);
     if (!sc.classList.contains('finale')) return;
-    if (step === 1) hTo(finH, dir > 0 ? FIN_PEAK : FINALE_VOL, dir > 0 ? 9 : 1.5);   // the Arabic music rises with 土地 → 粮食 → 生命 → 文明
+    if (step === 1) hTo(finH, dir > 0 ? FIN_PEAK : FINALE_VOL, dir > 0 ? 12 : 1.5);   // the Arabic music rises with 土地 → 粮食 → 生命 → 文明
     if (step === 0) hTo(finH, FINALE_VOL, 1.5);
   }
 
