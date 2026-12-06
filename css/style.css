@@ -473,3 +473,14 @@ body.show-grid #stage::before { content: ''; position: absolute; inset: 0; z-ind
 .closing { font-family: var(--serif); font-weight: 700; font-size: 54px; line-height: 1.7; color: var(--paper); text-shadow: 0 4px 24px rgba(0,0,0,.85); border-left: 3px solid rgba(201,162,74,.7); padding-left: 34px; white-space: nowrap; }
 .closing b { color: var(--gold2); font-weight: 700; }
 .closing b.gold { color: var(--gold); font-size: 1.12em; }
+/* start screen: background photo, only the essentials */
+#intro { background: linear-gradient(180deg, rgba(11,8,6,.55), rgba(11,8,6,.35) 40%, rgba(11,8,6,.75)), url('../assets/img/intro_bg.jpg') center / cover no-repeat, var(--ink); }
+.in-wrap { background: rgba(11,8,6,.55); padding: 28px 40px; border-radius: 18px; backdrop-filter: blur(3px); }
+.in-group { font-size: min(4vh, 24px); letter-spacing: .2em; }
+.in-members { font-size: min(2.8vh, 15px); color: var(--paper); }
+.in-pct { display: none; }
+.in-bar { width: min(50vw, 240px); height: 1px; }
+.in-ver { font-size: 13px; opacity: .55; letter-spacing: .2em; color: var(--paper2); }
+#intro { align-items: flex-start; padding-top: 3vh; background: linear-gradient(180deg, rgba(11,8,6,.82) 0%, rgba(11,8,6,.55) 38%, rgba(11,8,6,.05) 62%, rgba(11,8,6,.2) 100%), url('../assets/img/intro_bg.jpg') center / cover no-repeat, var(--ink); }
+.in-wrap { background: none; backdrop-filter: none; padding: 0; gap: min(1.6vh, 14px); text-shadow: 0 2px 14px rgba(0,0,0,.9); }
+.in-seal { width: min(11vh, 80px); }
